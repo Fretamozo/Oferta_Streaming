@@ -3,7 +3,7 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Oferta Streaming Octubre</title>
+    <title>Oferta Streaming</title>
     <link rel="icon" type="image/png" href="assets/unnamed.png">
     <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;500;600;700;800;900&display=swap" rel="stylesheet">
     <style>
@@ -21,6 +21,10 @@
             margin: 0;
             padding: 0;
             box-sizing: border-box;
+        }
+
+        html {
+            scroll-behavior: smooth;
         }
 
         html, body {
@@ -91,16 +95,16 @@
         }
 
         .container {
-            max-width: 520px;
+            max-width: 540px;
             width: 100%;
             position: relative;
-            padding-bottom: 40px;
+            padding-bottom: 50px;
         }
 
         /* Header */
         .header {
             text-align: center;
-            margin-bottom: 25px;
+            margin-bottom: 20px;
             position: relative;
         }
 
@@ -125,7 +129,6 @@
 
         .title {
             font-size: 3rem;
-            line-height: 0.95;
             font-weight: 900;
             line-height: 1;
             text-transform: uppercase;
@@ -144,9 +147,80 @@
 
         .title-line3 {
             color: #ffffff;
-            font-style: normal;
-            font-size: 3.5rem;
+            font-size: 3.3rem;
             text-shadow: 0 0 20px rgba(255,255,255,0.5), 0 0 40px rgba(0,212,255,0.3);
+        }
+
+        .quick-sim-bar {
+            margin-top: 16px;
+            display: flex;
+            justify-content: center;
+        }
+
+        .quick-sim-btn {
+            display: inline-flex;
+            align-items: center;
+            gap: 8px;
+            padding: 10px 20px;
+            border-radius: 999px;
+            background: linear-gradient(135deg, rgba(0, 255, 136, 0.16), rgba(0, 212, 255, 0.16));
+            border: 1px solid rgba(0, 255, 136, 0.55);
+            color: #ffffff;
+            font-family: inherit;
+            font-size: 0.88rem;
+            font-weight: 700;
+            text-decoration: none;
+            cursor: pointer;
+            transition: all 0.25s;
+            box-shadow: 0 0 18px rgba(0, 255, 136, 0.2);
+        }
+
+        .quick-sim-btn:hover {
+            transform: translateY(-2px);
+            background: linear-gradient(135deg, rgba(0, 255, 136, 0.28), rgba(0, 212, 255, 0.28));
+            box-shadow: 0 0 26px rgba(0, 255, 136, 0.4);
+        }
+
+        /* Active Promos Strip */
+        .promos-showcase {
+            display: flex;
+            flex-direction: column;
+            gap: 8px;
+            margin-bottom: 18px;
+        }
+
+        .promo-banner-pill {
+            display: flex;
+            align-items: flex-start;
+            gap: 10px;
+            background: linear-gradient(135deg, rgba(0, 255, 136, 0.12), rgba(0, 212, 255, 0.10));
+            border: 1px solid rgba(0, 255, 136, 0.4);
+            border-radius: 12px;
+            padding: 11px 14px;
+            font-size: 0.82rem;
+            line-height: 1.4;
+        }
+
+        .promo-banner-pill.promo-pink {
+            background: linear-gradient(135deg, rgba(255, 45, 149, 0.14), rgba(184, 41, 221, 0.14));
+            border-color: rgba(255, 45, 149, 0.42);
+        }
+
+        .promo-banner-icon {
+            font-size: 1.2rem;
+            flex-shrink: 0;
+            margin-top: 1px;
+        }
+
+        .promo-banner-title {
+            font-weight: 700;
+            color: #ffffff;
+        }
+
+        .promo-banner-sub {
+            color: rgba(255,255,255,0.8);
+            font-size: 0.76rem;
+            margin-top: 2px;
         }
 
         /* Column headers */
@@ -161,7 +235,7 @@
         .col-header {
             text-align: center;
             font-weight: 700;
-            font-size: 0.85rem;
+            font-size: 0.82rem;
             text-transform: uppercase;
             letter-spacing: 1px;
             color: #ffffff;
@@ -185,6 +259,16 @@
             position: relative;
         }
 
+        .loading-box {
+            text-align: center;
+            padding: 36px 20px;
+            background: var(--card-bg);
+            border: 1px solid rgba(0, 212, 255, 0.25);
+            border-radius: 16px;
+            color: rgba(255,255,255,0.8);
+            font-size: 0.9rem;
+        }
+
         .platform-card {
             display: grid;
             grid-template-columns: 50px 1fr 100px 100px;
@@ -196,7 +280,7 @@
             border: 2px solid transparent;
             position: relative;
             overflow: hidden;
-            transition: all 0.5s cubic-bezier(0.4, 0, 0.2, 1);
+            transition: all 0.45s cubic-bezier(0.4, 0, 0.2, 1);
             backdrop-filter: blur(10px);
             cursor: pointer;
             user-select: none;
@@ -213,7 +297,7 @@
             bottom: 0;
             border-radius: 16px;
             padding: 2px;
-            background: linear-gradient(135deg, var(--card-color), transparent 60%);
+            background: linear-gradient(135deg, var(--card-color, #00d4ff), transparent 60%);
             -webkit-mask: linear-gradient(#fff 0 0) content-box, linear-gradient(#fff 0 0);
             mask: linear-gradient(#fff 0 0) content-box, linear-gradient(#fff 0 0);
             -webkit-mask-composite: xor;
@@ -233,13 +317,9 @@
         }
 
         .platform-card.active {
-            grid-template-columns: 50px 1fr 100px 100px;
             grid-template-rows: auto auto;
-            padding: 12px 15px;
-            gap: 8px;
             cursor: default;
             z-index: 10;
-            color: #ffffff;
         }
 
         .platform-card.active:hover {
@@ -248,7 +328,7 @@
 
         .platform-card.active::before {
             opacity: 1;
-            background: linear-gradient(135deg, var(--card-color), var(--card-color-secondary, var(--card-color)));
+            background: linear-gradient(135deg, var(--card-color, #00d4ff), var(--card-color-secondary, var(--card-color, #00d4ff)));
         }
 
         .platform-icon {
@@ -258,16 +338,15 @@
             display: flex;
             align-items: center;
             justify-content: center;
-            font-size: 1.5rem;
+            font-size: 1.4rem;
             font-weight: 900;
             color: #ffffff;
             flex-shrink: 0;
             box-shadow: 0 4px 15px rgba(0,0,0,0.3);
-            transition: all 0.4s ease;
             grid-column: 1;
             grid-row: 1;
             overflow: hidden;
-            background: transparent !important;
+            background: rgba(255,255,255,0.06);
         }
 
         .platform-icon img {
@@ -277,44 +356,35 @@
             border-radius: 8px;
         }
 
-        .platform-card.active .platform-icon {
-            width: 42px;
-            height: 42px;
-            font-size: 1.5rem;
-            border-radius: 10px;
+        .platform-icon.has-logo-contain {
+            background: #ffffff;
+            padding: 4px;
+        }
+
+        .platform-icon.has-logo-contain img {
+            object-fit: contain;
         }
 
         .platform-info {
             display: flex;
             flex-direction: column;
             justify-content: center;
-            transition: all 0.3s ease;
             grid-column: 2;
             grid-row: 1;
+            min-width: 0;
         }
 
         .platform-name {
             font-weight: 700;
-            font-size: 1rem;
+            font-size: 0.98rem;
             color: #ffffff;
             line-height: 1.2;
-            transition: font-size 0.3s ease;
-        }
-
-        .platform-card.active .platform-name {
-            font-size: 1rem;
-            color: #ffffff;
         }
 
         .platform-detail {
-            font-size: 0.75rem;
-            color: rgba(255,255,255,0.85);
+            font-size: 0.74rem;
+            color: rgba(255,255,255,0.8);
             font-weight: 400;
-        }
-
-        .platform-card.active .platform-detail {
-            font-size: 0.75rem;
-            color: rgba(255,255,255,0.85);
         }
 
         .price-box {
@@ -322,15 +392,7 @@
             padding: 8px 5px;
             border-radius: 10px;
             font-weight: 800;
-            font-size: 1rem;
-            position: relative;
-            overflow: hidden;
-            transition: all 0.3s ease;
-        }
-
-        .platform-card.active .price-box {
-            padding: 8px 5px;
-            font-size: 1rem;
+            font-size: 0.96rem;
         }
 
         .price-monthly {
@@ -357,31 +419,28 @@
             overflow: hidden;
             opacity: 0;
             transition: max-height 0.5s cubic-bezier(0.4, 0, 0.2, 1),
-                        opacity 0.4s ease 0.1s,
-                        padding 0.4s ease;
+                        opacity 0.35s ease 0.08s,
+                        padding 0.35s ease;
             padding: 0;
             grid-column: 1 / -1;
             grid-row: 2;
-            color: #ffffff;
         }
 
         .platform-card.active .card-expanded {
-            max-height: 500px;
+            max-height: 600px;
             opacity: 1;
             padding-top: 12px;
-            color: #ffffff;
         }
 
         .expanded-content {
             display: flex;
             flex-direction: column;
-            gap: 14px;
-            color: #ffffff;
+            gap: 13px;
         }
 
         .expanded-divider {
             height: 1px;
-            background: linear-gradient(90deg, transparent, var(--card-color), transparent);
+            background: linear-gradient(90deg, transparent, var(--card-color, #00d4ff), transparent);
             opacity: 0.5;
             margin: 0 10px;
         }
@@ -391,176 +450,608 @@
             align-items: flex-start;
             gap: 12px;
             padding: 0 5px;
-            color: #ffffff;
         }
 
         .expanded-icon {
-            font-size: 1.4rem;
+            font-size: 1.3rem;
             flex-shrink: 0;
             margin-top: 2px;
-            color: #ffffff;
         }
 
         .expanded-text {
             flex: 1;
-            color: #ffffff;
         }
 
         .expanded-label {
-            font-size: 0.7rem;
+            font-size: 0.68rem;
             text-transform: uppercase;
-            letter-spacing: 1.5px;
+            letter-spacing: 1.4px;
             font-weight: 700;
-            color: var(--card-color);
+            color: var(--card-color, #00d4ff);
             margin-bottom: 3px;
-            text-shadow: 0 0 8px var(--card-color-glow, var(--card-color));
+            text-shadow: 0 0 8px var(--card-color-glow, rgba(0,212,255,0.5));
         }
 
         .expanded-value {
-            font-size: 0.9rem;
+            font-size: 0.87rem;
             color: #ffffff;
-            line-height: 1.5;
+            line-height: 1.48;
             font-weight: 500;
         }
 
-        .expanded-value strong {
-            color: #ffffff;
+        .add-to-sim-inline {
+            margin-top: 4px;
+            width: 100%;
+            padding: 10px 14px;
+            border-radius: 10px;
+            border: 1px solid rgba(0, 255, 136, 0.5);
+            background: rgba(0, 255, 136, 0.14);
+            color: #00ff88;
+            font-family: inherit;
+            font-size: 0.84rem;
             font-weight: 700;
+            cursor: pointer;
+            transition: all 0.2s;
         }
 
-        /* Other cards when one is active */
+        .add-to-sim-inline:hover {
+            background: rgba(0, 255, 136, 0.25);
+        }
+
         .platforms-list.has-active .platform-card:not(.active) {
             opacity: 0.4;
-            transform: scale(0.95);
+            transform: scale(0.96);
             pointer-events: none;
             filter: blur(1px);
         }
 
+        /* =====================================================
+           SIMULADOR DE PROMOS
+           ===================================================== */
+        .simulator-card {
+            margin-top: 28px;
+            background: rgba(12, 17, 46, 0.94);
+            border-radius: 20px;
+            padding: 22px 18px;
+            border: 1.5px solid rgba(0, 212, 255, 0.35);
+            box-shadow: 0 0 35px rgba(0, 212, 255, 0.12), 0 12px 30px rgba(0, 0, 0, 0.45);
+            position: relative;
+        }
+
+        .sim-header {
+            text-align: center;
+            margin-bottom: 18px;
+        }
+
+        .sim-title {
+            font-size: 1.45rem;
+            font-weight: 900;
+            text-transform: uppercase;
+            letter-spacing: 1px;
+            background: linear-gradient(90deg, var(--neon-green), var(--neon-blue), var(--neon-pink));
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+        }
+
+        .sim-subtitle {
+            font-size: 0.8rem;
+            color: rgba(255, 255, 255, 0.78);
+            margin-top: 4px;
+        }
+
+        .sim-step-label {
+            font-size: 0.74rem;
+            font-weight: 700;
+            text-transform: uppercase;
+            letter-spacing: 1.1px;
+            color: var(--neon-blue);
+            margin-bottom: 8px;
+            display: block;
+        }
+
+        .sim-block {
+            margin-bottom: 18px;
+        }
+
+        .segmented-grid {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 8px;
+        }
+
+        .seg-btn {
+            padding: 11px 10px;
+            border-radius: 12px;
+            border: 1.5px solid rgba(255, 255, 255, 0.16);
+            background: rgba(255, 255, 255, 0.04);
+            color: rgba(255, 255, 255, 0.82);
+            font-family: inherit;
+            font-size: 0.84rem;
+            font-weight: 700;
+            cursor: pointer;
+            transition: all 0.2s;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: 6px;
+        }
+
+        .seg-btn:hover {
+            border-color: rgba(0, 212, 255, 0.55);
+        }
+
+        .seg-btn.active {
+            background: linear-gradient(135deg, rgba(0, 212, 255, 0.22), rgba(184, 41, 221, 0.22));
+            border-color: var(--neon-blue);
+            color: #ffffff;
+            box-shadow: 0 0 18px rgba(0, 212, 255, 0.22);
+        }
+
+        .seg-btn.active-gold {
+            background: linear-gradient(135deg, rgba(255, 215, 0, 0.2), rgba(255, 45, 149, 0.18));
+            border-color: var(--neon-yellow);
+            color: var(--neon-yellow);
+            box-shadow: 0 0 18px rgba(255, 215, 0, 0.2);
+        }
+
+        .pin-lookup-row {
+            display: flex;
+            gap: 8px;
+            margin-top: 10px;
+        }
+
+        .sim-input {
+            width: 100%;
+            padding: 11px 14px;
+            border-radius: 11px;
+            border: 1.5px solid rgba(255, 255, 255, 0.18);
+            background: rgba(6, 9, 28, 0.85);
+            color: #ffffff;
+            font-family: inherit;
+            font-size: 0.92rem;
+            outline: none;
+            transition: border-color 0.2s, box-shadow 0.2s;
+        }
+
+        .sim-input:focus {
+            border-color: var(--neon-blue);
+            box-shadow: 0 0 0 3px rgba(0, 212, 255, 0.18);
+        }
+
+        .sim-input-pin {
+            letter-spacing: 5px;
+            font-weight: 800;
+            text-align: center;
+            font-size: 1.05rem;
+        }
+
+        .pin-check-btn {
+            padding: 0 18px;
+            border-radius: 11px;
+            border: none;
+            background: linear-gradient(135deg, var(--neon-blue), var(--neon-purple));
+            color: #ffffff;
+            font-family: inherit;
+            font-weight: 800;
+            font-size: 0.84rem;
+            cursor: pointer;
+            white-space: nowrap;
+            transition: transform 0.15s, filter 0.15s;
+        }
+
+        .pin-check-btn:hover {
+            filter: brightness(1.1);
+            transform: translateY(-1px);
+        }
+
+        .pin-check-btn:disabled {
+            opacity: 0.6;
+            cursor: not-allowed;
+        }
+
+        .client-greeting-box {
+            margin-top: 10px;
+            padding: 13px 14px;
+            border-radius: 13px;
+            background: linear-gradient(135deg, rgba(0, 255, 136, 0.14), rgba(0, 212, 255, 0.10));
+            border: 1px solid rgba(0, 255, 136, 0.5);
+        }
+
+        .client-greeting-top {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            gap: 8px;
+            margin-bottom: 6px;
+        }
+
+        .client-greeting-name {
+            font-size: 1.05rem;
+            font-weight: 800;
+            color: var(--neon-green);
+        }
+
+        .change-pin-btn {
+            background: rgba(255, 255, 255, 0.1);
+            border: 1px solid rgba(255, 255, 255, 0.22);
+            color: #ffffff;
+            border-radius: 8px;
+            padding: 4px 9px;
+            font-family: inherit;
+            font-size: 0.72rem;
+            font-weight: 600;
+            cursor: pointer;
+        }
+
+        .promo-eligibility-list {
+            display: flex;
+            flex-direction: column;
+            gap: 5px;
+            margin-top: 6px;
+            font-size: 0.77rem;
+            color: rgba(255, 255, 255, 0.9);
+        }
+
+        .pin-error-box {
+            margin-top: 10px;
+            padding: 10px 13px;
+            border-radius: 10px;
+            background: rgba(255, 45, 149, 0.14);
+            border: 1px solid rgba(255, 45, 149, 0.5);
+            color: #ffb3d9;
+            font-size: 0.8rem;
+        }
+
+        .new-client-info-box {
+            margin-top: 10px;
+            padding: 11px 13px;
+            border-radius: 11px;
+            background: rgba(0, 212, 255, 0.08);
+            border: 1px solid rgba(0, 212, 255, 0.28);
+            font-size: 0.78rem;
+            color: rgba(255, 255, 255, 0.88);
+        }
+
+        .sim-platforms-grid {
+            display: flex;
+            flex-direction: column;
+            gap: 8px;
+        }
+
+        .sim-item {
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            padding: 10px 12px;
+            border-radius: 13px;
+            background: rgba(255, 255, 255, 0.04);
+            border: 1.5px solid rgba(255, 255, 255, 0.12);
+            cursor: pointer;
+            transition: all 0.2s;
+            user-select: none;
+        }
+
+        .sim-item:hover {
+            border-color: rgba(0, 212, 255, 0.45);
+            background: rgba(255, 255, 255, 0.07);
+        }
+
+        .sim-item.selected {
+            background: linear-gradient(135deg, rgba(0, 255, 136, 0.14), rgba(0, 212, 255, 0.12));
+            border-color: var(--neon-green);
+            box-shadow: 0 0 16px rgba(0, 255, 136, 0.16);
+        }
+
+        .sim-check {
+            width: 22px;
+            height: 22px;
+            border-radius: 7px;
+            border: 2px solid rgba(255, 255, 255, 0.35);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 0.82rem;
+            font-weight: 900;
+            flex-shrink: 0;
+            transition: all 0.15s;
+        }
+
+        .sim-item.selected .sim-check {
+            background: var(--neon-green);
+            border-color: var(--neon-green);
+            color: #0a0e27;
+        }
+
+        .sim-item-icon {
+            width: 32px;
+            height: 32px;
+            border-radius: 8px;
+            overflow: hidden;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            flex-shrink: 0;
+            font-size: 1.1rem;
+            background: rgba(255,255,255,0.08);
+        }
+
+        .sim-item-icon img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+        }
+
+        .sim-item-icon.has-logo-contain {
+            background: #ffffff;
+            padding: 3px;
+        }
+
+        .sim-item-icon.has-logo-contain img {
+            object-fit: contain;
+        }
+
+        .sim-item-main {
+            flex: 1;
+            min-width: 0;
+        }
+
+        .sim-item-title {
+            font-size: 0.88rem;
+            font-weight: 700;
+            line-height: 1.25;
+            display: flex;
+            align-items: center;
+            flex-wrap: wrap;
+            gap: 5px;
+        }
+
+        .sim-tag {
+            font-size: 0.64rem;
+            font-weight: 700;
+            padding: 2px 7px;
+            border-radius: 999px;
+            letter-spacing: 0.3px;
+        }
+
+        .sim-tag-new {
+            background: rgba(0, 255, 136, 0.2);
+            border: 1px solid rgba(0, 255, 136, 0.5);
+            color: var(--neon-green);
+        }
+
+        .sim-tag-used {
+            background: rgba(255, 255, 255, 0.08);
+            border: 1px solid rgba(255, 255, 255, 0.2);
+            color: rgba(255, 255, 255, 0.65);
+        }
+
+        .sim-item-price {
+            font-weight: 800;
+            font-size: 0.88rem;
+            color: var(--neon-pink);
+            white-space: nowrap;
+        }
+
+        .sim-item-price.gold {
+            color: var(--neon-yellow);
+        }
+
+        .sim-qty-ctrl {
+            display: inline-flex;
+            align-items: center;
+            gap: 5px;
+            background: rgba(6, 9, 28, 0.8);
+            border: 1px solid rgba(0, 255, 136, 0.45);
+            border-radius: 8px;
+            padding: 2px 4px;
+        }
+
+        .sim-qty-btn {
+            width: 22px;
+            height: 22px;
+            border: none;
+            border-radius: 5px;
+            background: rgba(255,255,255,0.12);
+            color: #ffffff;
+            font-weight: 800;
+            cursor: pointer;
+            font-size: 0.85rem;
+            line-height: 1;
+        }
+
+        .sim-qty-val {
+            font-size: 0.78rem;
+            font-weight: 800;
+            min-width: 16px;
+            text-align: center;
+        }
+
+        /* Summary Box */
+        .sim-summary {
+            margin-top: 16px;
+            padding: 16px;
+            border-radius: 15px;
+            background: rgba(6, 9, 28, 0.9);
+            border: 1px solid rgba(0, 255, 136, 0.35);
+        }
+
+        .sim-summary-empty {
+            text-align: center;
+            font-size: 0.82rem;
+            color: rgba(255, 255, 255, 0.68);
+            padding: 8px 4px;
+        }
+
+        .sim-line {
+            display: flex;
+            justify-content: space-between;
+            align-items: flex-start;
+            gap: 10px;
+            padding: 7px 0;
+            border-bottom: 1px solid rgba(255, 255, 255, 0.08);
+            font-size: 0.82rem;
+        }
+
+        .sim-line:last-of-type {
+            border-bottom: none;
+        }
+
+        .sim-line-discount {
+            display: inline-block;
+            margin-top: 2px;
+            font-size: 0.68rem;
+            font-weight: 700;
+            padding: 2px 7px;
+            border-radius: 999px;
+            background: rgba(0, 255, 136, 0.16);
+            color: var(--neon-green);
+            border: 1px solid rgba(0, 255, 136, 0.4);
+        }
+
+        .sim-old-price {
+            text-decoration: line-through;
+            color: rgba(255, 255, 255, 0.45);
+            font-size: 0.74rem;
+            margin-right: 5px;
+        }
+
+        .sim-discount-row {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            gap: 8px;
+            padding: 8px 10px;
+            margin-top: 8px;
+            border-radius: 9px;
+            background: rgba(0, 255, 136, 0.12);
+            border: 1px solid rgba(0, 255, 136, 0.3);
+            font-size: 0.78rem;
+            color: var(--neon-green);
+            font-weight: 700;
+        }
+
+        .sim-nudge {
+            margin-top: 10px;
+            padding: 8px 11px;
+            border-radius: 9px;
+            background: rgba(255, 215, 0, 0.11);
+            border: 1px solid rgba(255, 215, 0, 0.35);
+            color: var(--neon-yellow);
+            font-size: 0.75rem;
+            font-weight: 600;
+            text-align: center;
+        }
+
+        .sim-total-row {
+            display: flex;
+            justify-content: space-between;
+            align-items: baseline;
+            margin-top: 12px;
+            padding-top: 12px;
+            border-top: 1.5px solid rgba(0, 212, 255, 0.35);
+        }
+
+        .sim-total-label {
+            font-size: 0.9rem;
+            font-weight: 800;
+            text-transform: uppercase;
+            letter-spacing: 0.8px;
+        }
+
+        .sim-total-value {
+            font-size: 1.55rem;
+            font-weight: 900;
+            color: var(--neon-green);
+            text-shadow: 0 0 18px rgba(0, 255, 136, 0.45);
+        }
+
+        .sim-wa-btn {
+            margin-top: 14px;
+            width: 100%;
+            padding: 14px 18px;
+            border: none;
+            border-radius: 13px;
+            background: linear-gradient(135deg, #00ff88, #00d4ff);
+            color: #0a0e27;
+            font-family: inherit;
+            font-size: 1rem;
+            font-weight: 900;
+            text-transform: uppercase;
+            letter-spacing: 1px;
+            cursor: pointer;
+            box-shadow: 0 0 25px rgba(0, 255, 136, 0.38);
+            transition: transform 0.2s, box-shadow 0.2s;
+        }
+
+        .sim-wa-btn:hover {
+            transform: scale(1.02);
+            box-shadow: 0 0 35px rgba(0, 255, 136, 0.6);
+        }
+
         /* CTA Section */
         .cta-section {
-            margin-top: 25px;
+            margin-top: 24px;
             text-align: center;
         }
 
         .cta-button {
             display: inline-block;
-            padding: 15px 50px;
-            background: linear-gradient(135deg, #00ff88, #00d4ff);
-            color: #0a0e27;
+            padding: 14px 42px;
+            background: linear-gradient(135deg, rgba(255, 45, 149, 0.92), rgba(184, 41, 221, 0.92));
+            color: #ffffff;
             font-weight: 900;
-            font-size: 1.4rem;
+            font-size: 1.15rem;
             text-transform: uppercase;
             border-radius: 12px;
             text-decoration: none;
-            letter-spacing: 2px;
-            box-shadow: 0 0 30px rgba(0,255,136,0.4), 0 10px 30px rgba(0,0,0,0.3);
-            transition: all 0.3s;
+            letter-spacing: 1.5px;
+            box-shadow: 0 0 24px rgba(255, 45, 149, 0.35);
+            transition: all 0.25s;
             position: relative;
             overflow: hidden;
         }
 
-        .cta-button::before {
-            content: '';
-            position: absolute;
-            top: -50%;
-            left: -50%;
-            width: 200%;
-            height: 200%;
-            background: linear-gradient(45deg, transparent, rgba(255,255,255,0.3), transparent);
-            transform: rotate(45deg);
-            animation: shine 3s infinite;
-        }
-
-        @keyframes shine {
-            0% { transform: translateX(-100%) translateY(-100%) rotate(45deg); }
-            100% { transform: translateX(100%) translateY(100%) rotate(45deg); }
-        }
-
         .cta-button:hover {
-            transform: scale(1.05);
-            box-shadow: 0 0 40px rgba(0,255,136,0.6), 0 15px 40px rgba(0,0,0,0.4);
+            transform: scale(1.04);
+            box-shadow: 0 0 34px rgba(255, 45, 149, 0.55);
         }
 
-        .discount-banner {
-            margin-top: 20px;
-            display: flex;
-            align-items: center;
-            justify-content: center;
-            gap: 10px;
-            background: linear-gradient(135deg, rgba(255, 45, 149, 0.2), rgba(184, 41, 221, 0.2));
-            border: 1px solid rgba(255, 45, 149, 0.4);
-            border-radius: 12px;
-            padding: 14px 24px;
-            color: #ffffff;
-            font-size: 1.1rem;
-            font-weight: 700;
-            text-shadow: 0 0 10px rgba(255,45,149,0.4);
-            animation: pulse-glow 2s ease-in-out infinite;
-        }
-
-        @keyframes pulse-glow {
-            0%, 100% { box-shadow: 0 0 15px rgba(255, 45, 149, 0.3); }
-            50% { box-shadow: 0 0 25px rgba(255, 45, 149, 0.6); }
-        }
-
-        .discount-icon {
-            font-size: 1.4rem;
-        }
-
-        .discount-text {
-            color: #ffffff;
-        }
-
-        /* Platform specific colors - solo para bordes y acentos */
+        /* Platform specific colors */
         .netflix-red { --card-color: #e50914; --card-color-secondary: #ff1744; --card-color-glow: rgba(229,9,20,0.6); }
-        .netflix-red2 { --card-color: #e50914; --card-color-secondary: #ff1744; --card-color-glow: rgba(229,9,20,0.6); }
         .disney-blue { --card-color: #113ccf; --card-color-secondary: #00a8e1; --card-color-glow: rgba(17,60,207,0.6); }
-        .disney-blue2 { --card-color: #113ccf; --card-color-secondary: #00a8e1; --card-color-glow: rgba(17,60,207,0.6); }
         .universal-teal { --card-color: #00a8e1; --card-color-secondary: #00d4ff; --card-color-glow: rgba(0,168,225,0.6); }
         .hbo-purple { --card-color: #8b5cf6; --card-color-secondary: #a78bfa; --card-color-glow: rgba(139,92,246,0.6); }
         .youtube-red { --card-color: #ff0000; --card-color-secondary: #ff4444; --card-color-glow: rgba(255,0,0,0.6); }
         .crunchyroll-orange { --card-color: #f47521; --card-color-secondary: #ff8c42; --card-color-glow: rgba(244,117,33,0.6); }
-        .apple-black { --card-color: #100c1a; --card-color-secondary: #231f2e; --card-color-glow: rgba(18, 14, 27, 0.6); }
+        .apple-black { --card-color: #94a3b8; --card-color-secondary: #cbd5e1; --card-color-glow: rgba(148,163,184,0.5); }
         .prime-blue { --card-color: #00a8e1; --card-color-secondary: #00d4ff; --card-color-glow: rgba(0,168,225,0.6); }
         .paramount-blue { --card-color: #0064ff; --card-color-secondary: #3385ff; --card-color-glow: rgba(0,100,255,0.6); }
         .miotv-green { --card-color: #2ecc71; --card-color-secondary: #27ae60; --card-color-glow: rgba(46,204,113,0.6); }
         .vix-prime { --card-color: #ff073a; --card-color-secondary: #00a8e1; --card-color-glow: rgba(255,7,58,0.6); }
 
-        /* Responsive */
         @media (max-width: 480px) {
+            body { padding: 14px 12px; }
             .title { font-size: 2.2rem; }
+            .title-line3 { font-size: 2.6rem; }
             .platform-card,
             .platform-card.active {
-                grid-template-columns: 40px 1fr 85px 85px;
+                grid-template-columns: 40px 1fr 82px 82px;
                 padding: 10px;
                 gap: 6px;
             }
-            .platform-icon,
-            .platform-card.active .platform-icon {
+            .platform-icon {
                 width: 36px;
                 height: 36px;
                 font-size: 1.2rem;
             }
-            .platform-name,
-            .platform-card.active .platform-name {
-                font-size: 0.9rem;
-            }
-            .platform-detail,
-            .platform-card.active .platform-detail {
-                font-size: 0.7rem;
-            }
-            .price-box,
-            .platform-card.active .price-box {
-                font-size: 0.9rem;
-                padding: 6px 3px;
-            }
-            .cta-button { font-size: 1.1rem; padding: 12px 35px; }
-            .contact-info { font-size: 1.1rem; }
-            .expanded-value { font-size: 0.85rem; }
-            .column-headers { grid-template-columns: 40px 1fr 85px 85px; padding: 0 10px; }
+            .platform-name { font-size: 0.88rem; }
+            .platform-detail { font-size: 0.68rem; }
+            .price-box { font-size: 0.85rem; padding: 6px 3px; }
+            .column-headers { grid-template-columns: 40px 1fr 82px 82px; padding: 0 10px; }
+            .col-header { font-size: 0.72rem; }
+            .simulator-card { padding: 18px 13px; }
         }
     </style>
-<base target="_blank">
 </head>
 <body>
     <div class="bg-animation"></div>
@@ -581,9 +1072,15 @@
             <div class="title">
                 <div class="title-line1">OFERTA</div>
                 <div class="title-line2">STREAMING</div>
-                <div class="title-line3">OCTUBRE</div>
+                <div class="title-line3" id="currentMonthTitle">...</div>
+            </div>
+            <div class="quick-sim-bar">
+                <a href="#simulador" class="quick-sim-btn">🧮 Simulá tu Promo y armá tu combo ↓</a>
             </div>
         </div>
+
+        <!-- Promos vigentes dinámicas desde el Manager -->
+        <div class="promos-showcase" id="promosShowcase"></div>
 
         <div class="column-headers">
             <div></div>
@@ -593,303 +1090,623 @@
         </div>
 
         <div class="platforms-list" id="platformsList">
-            <!-- Rendered by JS -->
+            <div class="loading-box">⏳ Cargando precios y promos actualizadas...</div>
         </div>
 
-        <div class="cta-section">
-            <a href="https://wa.me/543735536700" class="cta-button" target="_blank">
-                ¡Consulta Ya!
-            </a>
-            <div class="discount-banner">
-                <span class="discount-icon">🎁</span>
-                <span class="discount-text">¡Descuentos a partir de 3 plataformas!</span>
+        <!-- SIMULADOR INTERACTIVO -->
+        <section class="simulator-card" id="simulador">
+            <div class="sim-header">
+                <h2 class="sim-title">🧮 Simulá tu Promo</h2>
+                <p class="sim-subtitle">Elegí tus plataformas, mirá qué promos te corresponden y mandame tu pedido listo por WhatsApp.</p>
             </div>
+
+            <!-- Paso 1: Nuevo o Existente -->
+            <div class="sim-block">
+                <span class="sim-step-label">1. ¿Ya sos cliente?</span>
+                <div class="segmented-grid">
+                    <button type="button" class="seg-btn active" id="btnModeNew" onclick="setClientMode('new')">🆕 Soy cliente nuevo</button>
+                    <button type="button" class="seg-btn" id="btnModeExisting" onclick="setClientMode('existing')">🔑 Ya soy cliente</button>
+                </div>
+
+                <!-- Panel Cliente Nuevo -->
+                <div id="newClientPanel">
+                    <div style="margin-top: 10px;">
+                        <input type="text" id="newClientNameInput" class="sim-input" placeholder="Tu nombre (opcional, para el mensaje de WhatsApp)">
+                    </div>
+                    <div id="newClientPromosInfo" class="new-client-info-box"></div>
+                </div>
+
+                <!-- Panel Cliente Existente -->
+                <div id="existingClientPanel" style="display: none;">
+                    <div id="pinInputWrap">
+                        <div class="pin-lookup-row">
+                            <input type="text" id="clientPinInput" class="sim-input sim-input-pin" inputmode="numeric" maxlength="4" placeholder="PIN (4 dígitos)">
+                            <button type="button" id="verifyPinBtn" class="pin-check-btn" onclick="lookupClientPin()">Verificar</button>
+                        </div>
+                    </div>
+                    <div id="pinErrorBox" class="pin-error-box" style="display: none;"></div>
+                    <div id="clientGreetingBox" class="client-greeting-box" style="display: none;"></div>
+                </div>
+            </div>
+
+            <!-- Paso 2: Duración -->
+            <div class="sim-block">
+                <span class="sim-step-label">2. Elegí modalidad</span>
+                <div class="segmented-grid">
+                    <button type="button" class="seg-btn active" id="btnDur1" onclick="setSimDuration(1)">📅 Por Mes</button>
+                    <button type="button" class="seg-btn" id="btnDur3" onclick="setSimDuration(3)">🔥 x 3 Meses</button>
+                </div>
+            </div>
+
+            <!-- Paso 3: Plataformas -->
+            <div class="sim-block">
+                <span class="sim-step-label">3. Elegí tus plataformas</span>
+                <div class="sim-platforms-grid" id="simPlatformsGrid">
+                    <div class="sim-summary-empty">Cargando catálogo...</div>
+                </div>
+            </div>
+
+            <!-- Paso 4: Resumen + WhatsApp -->
+            <div class="sim-summary" id="simSummary">
+                <div class="sim-summary-empty">Tocá las plataformas que te interesan para calcular tu precio final con las promos vigentes.</div>
+            </div>
+        </section>
+
+        <div class="cta-section">
+            <a href="https://wa.me/543735536700" class="cta-button" target="_blank" rel="noopener">
+                💬 ¿Tenés dudas? Consultá Ya
+            </a>
         </div>
     </div>
 
-    <script>
-        // ═══════════════════════════════════════════════════════════════════════
-        // EDITAR DATOS AQUÍ — Modifica precios, descripciones y nombres de plan
-        // ═══════════════════════════════════════════════════════════════════════
+    <!-- Firebase SDK (compat 10.7.1, solo app + firestore) -->
+    <script src="https://www.gstatic.com/firebasejs/10.7.1/firebase-app-compat.js"></script>
+    <script src="https://www.gstatic.com/firebasejs/10.7.1/firebase-firestore-compat.js"></script>
 
-        const platformsData = [
-            {
-                id: 'netflix-tv',
-                name: 'Netflix',
-                detail: '(Smart TV)',
+    <script>
+        const WHATSAPP_NUMBER = '543735536700';
+
+        const MONTH_NAMES = [
+            'Enero', 'Febrero', 'Marzo', 'Abril', 'Mayo', 'Junio',
+            'Julio', 'Agosto', 'Septiembre', 'Octubre', 'Noviembre', 'Diciembre'
+        ];
+
+        // 🔥 Mismo proyecto de Firebase que tu Manager (solo lee documentos públicos)
+        const firebaseConfig = {
+            apiKey: "AIzaSyDITBqeb39WP2m6wCuTgVyKHwTLg2kIjYc",
+            authDomain: "freshriff-manager.firebaseapp.com",
+            projectId: "freshriff-manager",
+            storageBucket: "freshriff-manager.firebasestorage.app",
+            messagingSenderId: "208409965363",
+            appId: "1:208409965363:web:8b2f370990a153a9518446"
+        };
+
+        firebase.initializeApp(firebaseConfig);
+        const db = firebase.firestore();
+
+        // Metadatos visuales y descripciones locales (enriquecen las plataformas que vienen del Manager)
+        const PLATFORM_META = {
+            'netflix': {
                 iconClass: 'netflix-red',
                 iconImage: 'assets/netflix.png',
-                monthlyPrice: '$17.000',
-                quarterlyPrice: '$45.900',
                 planName: 'Netflix Premium 4K',
                 planDescription: 'Plan más completo de Netflix. Incluye 4K UHD, HDR, Dolby Vision y Dolby Atmos.',
                 hasPin: true,
                 pinNote: 'Tu perfil es privado y está protegido con un PIN de acceso exclusivo. Solo vos podés entrar.'
             },
-            {
-                id: 'netflix-mobile',
-                name: 'Netflix',
-                detail: '(Móvil/PC)',
-                iconClass: 'netflix-red2',
-                iconImage: 'assets/netflix.png',
-                monthlyPrice: '$9.000',
-                quarterlyPrice: '$24.300',
-                planName: 'Netflix Premium 4K',
-                planDescription: 'Plan más completo de Netflix. Incluye 4K UHD, HDR, Dolby Vision y Dolby Atmos.',
-                hasPin: true,
-                pinNote: 'Tu perfil es privado y está protegido con un PIN de acceso exclusivo. Solo vos podés entrar.'
-            },
-            {
-                id: 'disney-tv',
-                name: 'Disney+',
-                detail: '(Smart TV)',
+            'disney': {
                 iconClass: 'disney-blue',
                 iconImage: 'assets/disney.png',
-                monthlyPrice: '$15.000',
-                quarterlyPrice: '$40.500',
                 planName: 'Disney+ Premium',
                 planDescription: 'Plan sin anuncios con 4K UHD, HDR, Dolby Atmos y descargas en hasta 10 dispositivos.',
                 hasPin: true,
                 pinNote: 'Tu perfil es privado y está protegido con un PIN de acceso exclusivo. Solo vos podés entrar.'
             },
-            {
-                id: 'disney-mobile',
-                name: 'Disney+',
-                detail: '(Móvil/PC)',
-                iconClass: 'disney-blue2',
-                iconImage: 'assets/disney.png',
-                monthlyPrice: '$6.000',
-                quarterlyPrice: '$16.200',
-                planName: 'Disney+ Premium',
-                planDescription: 'Plan sin anuncios con 4K UHD, HDR, Dolby Atmos y descargas en hasta 10 dispositivos.',
-                hasPin: true,
-                pinNote: 'Tu perfil es privado y está protegido con un PIN de acceso exclusivo. Solo vos podés entrar.'
-            },
-            {
-                id: 'hbo-tv',
-                name: 'HBO Max',
-                detail: '(Smart TV)',
+            'hbomax': {
                 iconClass: 'hbo-purple',
                 iconImage: 'assets/hbo.png',
-                monthlyPrice: '$10.000',
-                quarterlyPrice: '$27.000',
                 planName: 'HBO Max Platino (4K)',
                 planDescription: 'Plan Platino con 4K UHD, Dolby Atmos, descargas ilimitadas y sin publicidad.',
                 hasPin: true,
                 pinNote: 'Tu perfil es privado y está protegido con un PIN de acceso exclusivo. Solo vos podés entrar.'
             },
-            {
-                id: 'hbo-mobile',
-                name: 'HBO Max',
-                detail: '(Móvil/PC)',
-                iconClass: 'hbo-purple',
-                iconImage: 'assets/hbo.png',
-                monthlyPrice: '$6.000',
-                quarterlyPrice: '$16.200',
-                planName: 'HBO Max Platino (4K)',
-                planDescription: 'Plan Platino con 4K UHD, Dolby Atmos, descargas ilimitadas y sin publicidad.',
-                hasPin: true,
-                pinNote: 'Tu perfil es privado y está protegido con un PIN de acceso exclusivo. Solo vos podés entrar.'
-            },
-            {
-                id: 'apple',
-                name: 'Apple TV',
-                detail: '',
+            'appletv': {
                 iconClass: 'apple-black',
                 iconImage: 'assets/apple.png',
-                monthlyPrice: '$5.000',
-                quarterlyPrice: '$13.500',
-                planName: 'Apple TV',
-                planDescription: 'Plan 4K UHD, HDR, Dolby Atmos, 6 streams simultáneos, sin publicidad y acceso a Apple Music.',
+                planName: 'Apple TV+',
+                planDescription: 'Plan 4K UHD, HDR, Dolby Atmos, sin publicidad y acceso completo al catálogo original de Apple.',
                 hasPin: false,
                 pinNote: 'Adhesión a Plan familiar. Accedés con tu propio correo y contraseña. No compartís cuenta con nadie.'
             },
-            {
-                id: 'youtube',
-                name: 'YouTube Premium',
-                detail: '',
+            'youtubepremium': {
                 iconClass: 'youtube-red',
                 iconImage: 'assets/youtube.png',
-                monthlyPrice: '$5.500',
-                quarterlyPrice: '$14.850',
                 planName: 'YouTube Premium',
                 planDescription: 'Sin anuncios, reproducción en segundo plano, descargas offline y acceso a YouTube Music.',
                 hasPin: false,
                 pinNote: 'Adhesión a Plan familiar. Accedés con tu propio correo y contraseña. No compartís cuenta con nadie.'
             },
-            {
-                id: 'crunchyroll',
-                name: 'Crunchyroll',
-                detail: '',
+            'crunchyroll': {
                 iconClass: 'crunchyroll-orange',
                 iconImage: 'assets/crunchyroll.png',
-                monthlyPrice: '$4.500',
-                quarterlyPrice: '$12.150',
                 planName: 'Crunchyroll Mega Fan',
-                planDescription: 'Sin anuncios, acceso simultáneo en 4 dispositivos, descargas offline y acceso prioritario a nuevos episodios.',
+                planDescription: 'Sin anuncios, descargas offline y acceso prioritario a nuevos episodios.',
                 hasPin: true,
                 pinNote: 'Tu perfil es privado y está protegido con un PIN de acceso exclusivo. Solo vos podés entrar.'
             },
-            {
-                id: 'prime',
-                name: 'Prime Video',
-                detail: '',
+            'primevideo': {
                 iconClass: 'prime-blue',
                 iconImage: 'assets/prime.png',
-                monthlyPrice: '$4.000',
-                quarterlyPrice: '$10.800',
                 planName: 'Prime Video',
-                planDescription: 'Plan 4K UHD, HDR, Dolby Atmos, 5 streams simultáneos y sin publicidad.',
+                planDescription: 'Plan 4K UHD, HDR, Dolby Atmos y catálogo completo de series y películas.',
                 hasPin: true,
                 pinNote: 'Tu perfil es privado y está protegido con un PIN de acceso exclusivo. Solo vos podés entrar.'
             },
-            {
-                id: 'vix-prime',
-                name: 'Prime + Vix Premium',
-                detail: '',
+            'primevixpremium': {
                 iconClass: 'vix-prime',
                 iconImage: 'assets/primevix.png',
-                monthlyPrice: '$6.000',
-                quarterlyPrice: '$16.200',
                 planName: 'Prime + Vix Premium',
-                planDescription: 'Combo Prime Video + Vix Premium: telenovelas y series exclusivas, sin publicidad.',
+                planDescription: 'Combo Prime Video + Vix Premium: telenovelas, series y películas exclusivas sin publicidad.',
                 hasPin: true,
                 pinNote: 'Tu perfil es privado y está protegido con un PIN de acceso exclusivo. Solo vos podés entrar.'
             },
-            {
-                id: 'miotv',
-                name: 'MIO TV',
-                detail: '',
+            'miotv': {
                 iconClass: 'miotv-green',
                 iconImage: 'assets/miotv.jpe',
-                monthlyPrice: '$8.000',
-                quarterlyPrice: '$21.600',
                 planName: 'MIO TV',
-                planDescription: 'Televisión en vivo, canales nacionales + series y peliculas.',
+                planDescription: 'Televisión en vivo, canales nacionales + series y películas.',
                 hasPin: true,
-                pinNote: 'Cuenta compartida. MIO TV no permite PIN por perfil, pero las contraseñas son actualizadas constantemente para grantizar seguridad.'
+                pinNote: 'Cuenta compartida. MIO TV no permite PIN por perfil, pero las contraseñas se actualizan constantemente para garantizar seguridad.'
             },
-            {
-                id: 'miotv-futbol',
-                name: 'MIO TV',
-                detail: '(Pack Fútbol)',
+            'miotvpackfutbol': {
                 iconClass: 'miotv-green',
                 iconImage: 'assets/miotv.jpe',
-                monthlyPrice: '$13.000',
-                quarterlyPrice: '$35.500',
                 planName: 'MIO TV Pack Fútbol',
-                planDescription: 'Televisión en vivo, canales nacionales + series y películas, más pack de canales premium deportivos: TNT Sports y ESPN Premium.',
+                planDescription: 'Televisión en vivo, canales nacionales + series y películas, más TNT Sports y ESPN Premium.',
                 hasPin: true,
-                pinNote: 'Cuenta compartida. MIO TV no permite PIN por perfil, pero las contraseñas son actualizadas constantemente para grantizar seguridad.'
+                pinNote: 'Cuenta compartida. MIO TV no permite PIN por perfil, pero las contraseñas se actualizan constantemente para garantizar seguridad.'
             },
-            {
-                id: 'paramount',
-                name: 'Paramount+',
-                detail: '',
+            'paramount': {
                 iconClass: 'paramount-blue',
                 iconImage: 'assets/paramount.png',
-                monthlyPrice: '$4.000',
-                quarterlyPrice: '$10.800',
                 planName: 'Paramount+',
                 planDescription: 'Plan 4K UHD, HDR10, Dolby Vision y descargas offline.',
                 hasPin: false,
-                pinNote: 'Cuenta compartida. Paramount+ no permite PIN por perfil, pero las contraseñas son actualizadas constantemente para grantizar seguridad.'
+                pinNote: 'Cuenta compartida. Paramount+ no permite PIN por perfil, pero las contraseñas se actualizan constantemente para garantizar seguridad.'
+            },
+            'universal': {
+                iconClass: 'universal-teal',
+                iconImage: '',
+                planName: 'Universal+',
+                planDescription: 'Series, películas y canales premium del catálogo Universal+ en alta definición.',
+                hasPin: true,
+                pinNote: 'Cuenta compartida con acceso a tu perfil privado.'
             }
-        ];
+        };
 
-        // ═══════════════════════════════════════════════════════════════════════
-        // FIN DE EDICIÓN DE DATOS
-        // ═══════════════════════════════════════════════════════════════════════
+        // Estado global sincronizado
+        let catalogData = {
+            platforms: [],
+            promos: [],
+            discountSettings: {
+                volumeEnabled: true,
+                volumeTiers: { 3: 10, 4: 12, 5: 15, 6: 18, 7: 20 },
+                time3mEnabled: true,
+                time3mPercent: 10
+            }
+        };
 
         let activeCardId = null;
+        let simClientMode = 'new';      // 'new' | 'existing'
+        let simDuration = 1;            // 1 | 3
+        let verifiedClient = null;      // { pin, firstName, platformHistory, hasCompletedFirstPurchase }
+        let simSelections = {};         // { [item.id]: quantity }
 
-        // Convierte un precio tipo "$16.500" en un número (16500) para poder ordenar
-        function parsePrice(priceStr) {
-            const digits = String(priceStr).replace(/[^\d]/g, '');
-            return digits ? parseInt(digits, 10) : 0;
+        function escapeHtml(str) {
+            return String(str || '')
+                .replace(/&/g, '&amp;')
+                .replace(/</g, '&lt;')
+                .replace(/>/g, '&gt;')
+                .replace(/"/g, '&quot;')
+                .replace(/'/g, '&#39;');
         }
 
-        function getPinSection(platform) {
-            if (platform.hasPin) {
+        function normalizeKey(str) {
+            return String(str || '')
+                .normalize('NFD')
+                .replace(/[\u0300-\u036f]/g, '')
+                .toLowerCase()
+                .replace(/[^a-z0-9]/g, '');
+        }
+
+        function formatARS(amount) {
+            return '$' + Math.round(Number(amount) || 0).toLocaleString('es-AR');
+        }
+
+        function setAutomaticMonth() {
+            const monthName = MONTH_NAMES[new Date().getMonth()];
+            document.title = `Oferta Streaming ${monthName}`;
+            const titleEl = document.getElementById('currentMonthTitle');
+            if (titleEl) titleEl.textContent = monthName.toUpperCase();
+        }
+
+        function formatDeviceDetail(deviceType) {
+            if (!deviceType) return '';
+            const norm = normalizeKey(deviceType);
+            if (norm === 'smart' || norm === 'smarttv') return '(Smart TV)';
+            if (norm === 'comun' || norm === 'movilpc') return '(Móvil/PC)';
+            return `(${deviceType})`;
+        }
+
+        function getPlatformMeta(item) {
+            const key = normalizeKey(item.platform);
+            const meta = PLATFORM_META[key] || {};
+            return {
+                iconClass: meta.iconClass || '',
+                iconImage: item.logo || meta.iconImage || '',
+                isManagerLogo: !!item.logo,
+                fallbackEmoji: item.icon || '📺',
+                colorHex: item.colorHex || '#00d4ff',
+                planName: meta.planName || item.platform,
+                planDescription: meta.planDescription || `Acceso completo a ${item.platform} con la mejor calidad disponible.`,
+                hasPin: meta.hasPin !== undefined ? meta.hasPin : true,
+                pinNote: meta.pinNote || 'Tu perfil es privado y está gestionado con seguridad.'
+            };
+        }
+
+        function getSortedPlatforms() {
+            return [...(catalogData.platforms || [])].sort(
+                (a, b) => Number(b.monthlyPrice || 0) - Number(a.monthlyPrice || 0)
+            );
+        }
+
+        // =========================================================
+        // Motor de Precios y Promos (espejo exacto del Manager)
+        // =========================================================
+
+        function getPromoRateSummary(promo) {
+            if (promo.discountMode === 'tiered') {
+                const t = promo.tiers || {};
+                const p1 = Number(t[1] || 0);
+                const p2 = Number(t[2] || 0);
+                const p3 = Number(t[3] || 0);
+                if (p1 === p2) return `1–2 apps: ${p1}% OFF • 3+ apps: ${p3}% OFF`;
+                return `1 app: ${p1}% • 2 apps: ${p2}% • 3+ apps: ${p3}%`;
+            }
+            return `${Number(promo.flatPercent || 0)}% OFF`;
+        }
+
+        function getPromoScopeText(scope) {
+            switch (scope) {
+                case 'first_time_platform': return '1er mes en apps que nunca contrataste';
+                case 'first_time_client': return 'Exclusiva 1er mes para clientes nuevos';
+                case 'all_1m': return 'Válida en modalidad Por Mes';
+                case 'all_any': return 'Válida en Por Mes y x 3 Meses';
+                default: return 'Promo vigente';
+            }
+        }
+
+        function getPromoPercentForCount(promo, count) {
+            if (count <= 0) return 0;
+            if (promo.discountMode === 'tiered') {
+                const t = promo.tiers || {};
+                if (count >= 3) return Number(t[3] ?? t[2] ?? t[1] ?? 0);
+                if (count === 2) return Number(t[2] ?? t[1] ?? 0);
+                return Number(t[1] ?? 0);
+            }
+            return Number(promo.flatPercent || 0);
+        }
+
+        function isItemEligibleForPromo(item, promo, client, isNewClient) {
+            if (!promo) return false;
+            if (Array.isArray(promo.platforms) && promo.platforms.length > 0) {
+                if (!promo.platforms.includes(item.platform)) return false;
+            }
+            const requiresFirstMonth = promo.scope !== 'all_any';
+            if (requiresFirstMonth && item.durationMonths !== 1) return false;
+
+            if (promo.scope === 'first_time_platform') {
+                const history = client && Array.isArray(client.platformHistory) ? client.platformHistory : [];
+                return !history.includes(item.platform);
+            }
+            if (promo.scope === 'first_time_client') {
+                return isNewClient || !client || !client.hasCompletedFirstPurchase;
+            }
+            if (promo.scope === 'all_1m') return item.durationMonths === 1;
+            if (promo.scope === 'all_any') return true;
+            return false;
+        }
+
+        function getBaseVolumeDiscountFor(distinctPlatforms1m, totalProfiles1m) {
+            const s = catalogData.discountSettings || {};
+            if (!s.volumeEnabled || totalProfiles1m < 3 || distinctPlatforms1m < 3) {
+                return { rate: 0, percent: 0, label: '', shortLabel: '' };
+            }
+            const tiers = s.volumeTiers || {};
+            let percent = 0;
+            let tierLabel = '';
+            if (distinctPlatforms1m >= 7) { percent = Number(tiers[7] || 0); tierLabel = '7+ plataformas'; }
+            else if (distinctPlatforms1m === 6) { percent = Number(tiers[6] || 0); tierLabel = '6 plataformas'; }
+            else if (distinctPlatforms1m === 5) { percent = Number(tiers[5] || 0); tierLabel = '5 plataformas'; }
+            else if (distinctPlatforms1m === 4) { percent = Number(tiers[4] || 0); tierLabel = '4 plataformas'; }
+            else if (distinctPlatforms1m === 3) { percent = Number(tiers[3] || 0); tierLabel = '3 plataformas'; }
+
+            if (percent <= 0) return { rate: 0, percent: 0, label: '', shortLabel: '' };
+            return {
+                rate: percent / 100,
+                percent,
+                label: `Descuento por cantidad (${tierLabel} -${percent}%)`,
+                shortLabel: `${tierLabel} (-${percent}%)`
+            };
+        }
+
+        function getBaseTime3mDiscount() {
+            const s = catalogData.discountSettings || {};
+            const pct = Number(s.time3mPercent || 0);
+            if (!s.time3mEnabled || pct <= 0) {
+                return { rate: 0, percent: 0, label: '', shortLabel: '' };
+            }
+            return {
+                rate: pct / 100,
+                percent: pct,
+                label: `Descuento Trimestral (3 meses -${pct}%)`,
+                shortLabel: `3 meses (-${pct}%)`
+            };
+        }
+
+        function evaluateSimPricing(items, client, isNewClient) {
+            const items1m = items.filter((i) => i.durationMonths === 1);
+            const distinctPlatforms1m = new Set(items1m.map((i) => i.platform)).size;
+            const totalProfiles1m = items1m.reduce((sum, i) => sum + (i.quantity || 1), 0);
+
+            const baseVol = getBaseVolumeDiscountFor(distinctPlatforms1m, totalProfiles1m);
+            const baseTime = getBaseTime3mDiscount();
+            const promos = catalogData.promos || [];
+
+            const promoCandidatesByItem = items.map(() => []);
+
+            promos.forEach((promo) => {
+                const eligibleIndices = [];
+                const eligiblePlatformSet = new Set();
+
+                items.forEach((item, idx) => {
+                    if (isItemEligibleForPromo(item, promo, client, isNewClient)) {
+                        eligibleIndices.push(idx);
+                        eligiblePlatformSet.add(item.platform);
+                    }
+                });
+
+                const eligibleDistinct = eligiblePlatformSet.size;
+                if (eligibleDistinct === 0) return;
+
+                const pct = getPromoPercentForCount(promo, eligibleDistinct);
+                if (pct <= 0) return;
+
+                eligibleIndices.forEach((idx) => {
+                    promoCandidatesByItem[idx].push({
+                        source: 'custom_promo',
+                        promoId: promo.id,
+                        promoName: promo.name,
+                        percent: pct,
+                        rate: pct / 100,
+                        label: `${promo.name} (-${pct}%)`,
+                        shortLabel: `${promo.name} (-${pct}%)`
+                    });
+                });
+            });
+
+            let subtotal = 0;
+            let totalDiscount = 0;
+            const breakdownMap = new Map();
+
+            const evaluatedItems = items.map((item, idx) => {
+                const qty = item.quantity || 1;
+                const months = item.durationMonths || 1;
+                const itemSubtotal = Number(item.monthlyPrice || 0) * qty * months;
+                subtotal += itemSubtotal;
+
+                const candidates = [];
+                if (months === 1 && baseVol.rate > 0) {
+                    candidates.push({
+                        source: 'base_volume',
+                        percent: baseVol.percent,
+                        rate: baseVol.rate,
+                        label: baseVol.label,
+                        shortLabel: baseVol.shortLabel
+                    });
+                } else if (months === 3 && baseTime.rate > 0) {
+                    candidates.push({
+                        source: 'base_time',
+                        percent: baseTime.percent,
+                        rate: baseTime.rate,
+                        label: baseTime.label,
+                        shortLabel: baseTime.shortLabel
+                    });
+                }
+
+                promoCandidatesByItem[idx].forEach((c) => candidates.push(c));
+
+                let best = null;
+                candidates.forEach((c) => {
+                    if (!best || c.rate > best.rate || (c.rate === best.rate && c.source === 'custom_promo' && best.source !== 'custom_promo')) {
+                        best = c;
+                    }
+                });
+
+                const itemDiscount = best ? Math.round(itemSubtotal * best.rate) : 0;
+                const itemTotal = itemSubtotal - itemDiscount;
+                totalDiscount += itemDiscount;
+
+                if (best && itemDiscount > 0) {
+                    const key = best.label;
+                    if (!breakdownMap.has(key)) {
+                        breakdownMap.set(key, {
+                            label: best.label,
+                            source: best.source,
+                            amount: 0,
+                            platforms: new Set()
+                        });
+                    }
+                    const entry = breakdownMap.get(key);
+                    entry.amount += itemDiscount;
+                    entry.platforms.add(item.platform);
+                }
+
+                return {
+                    ...item,
+                    itemSubtotal,
+                    discount: itemDiscount,
+                    total: itemTotal,
+                    discountLabel: best ? best.shortLabel : ''
+                };
+            });
+
+            return {
+                items: evaluatedItems,
+                subtotal,
+                totalDiscount,
+                grandTotal: subtotal - totalDiscount,
+                distinctPlatforms1m,
+                discountBreakdown: [...breakdownMap.values()].map((e) => ({
+                    ...e,
+                    platforms: [...e.platforms]
+                }))
+            };
+        }
+
+        // =========================================================
+        // Render del Catálogo y Promos Vigentes
+        // =========================================================
+
+        function renderPromosShowcase() {
+            const el = document.getElementById('promosShowcase');
+            if (!el) return;
+
+            const cards = [];
+            (catalogData.promos || []).forEach((p) => {
+                cards.push(`
+                    <div class="promo-banner-pill">
+                        <span class="promo-banner-icon">🏷️</span>
+                        <div>
+                            <div class="promo-banner-title">${escapeHtml(p.name)}: ${escapeHtml(getPromoRateSummary(p))}</div>
+                            <div class="promo-banner-sub">${escapeHtml(p.description || getPromoScopeText(p.scope))}</div>
+                        </div>
+                    </div>
+                `);
+            });
+
+            const s = catalogData.discountSettings || {};
+            if (s.volumeEnabled && s.volumeTiers) {
+                const minPct = Number(s.volumeTiers[3] || 0);
+                const maxPct = Number(s.volumeTiers[7] || minPct);
+                if (minPct > 0) {
+                    cards.push(`
+                        <div class="promo-banner-pill promo-pink">
+                            <span class="promo-banner-icon">🎁</span>
+                            <div>
+                                <div class="promo-banner-title">¡Descuentos desde 3 plataformas (${minPct}% hasta ${maxPct}% OFF)!</div>
+                                <div class="promo-banner-sub">Combiná tus favoritas en el simulador de abajo.</div>
+                            </div>
+                        </div>
+                    `);
+                }
+            }
+
+            el.innerHTML = cards.join('');
+        }
+
+        function renderIconInner(meta, platformName) {
+            if (meta.iconImage) {
+                return `<img src="${escapeHtml(meta.iconImage)}" alt="${escapeHtml(platformName)}" onerror="this.remove(); this.parentElement.textContent='${escapeHtml(meta.fallbackEmoji)}';">`;
+            }
+            return escapeHtml(meta.fallbackEmoji);
+        }
+
+        function getPinSection(meta) {
+            if (meta.hasPin) {
                 return `
                     <div class="expanded-section">
                         <div class="expanded-icon">🔒</div>
                         <div class="expanded-text">
                             <div class="expanded-label">Seguridad del Perfil</div>
-                            <div class="expanded-value">
-                                ${platform.pinNote}
-                            </div>
-                        </div>
-                    </div>
-                `;
-            } else {
-                return `
-                    <div class="expanded-section">
-                        <div class="expanded-icon">👤</div>
-                        <div class="expanded-text">
-                            <div class="expanded-label">Acceso a la Cuenta</div>
-                            <div class="expanded-value">
-                                ${platform.pinNote}
-                            </div>
+                            <div class="expanded-value">${escapeHtml(meta.pinNote)}</div>
                         </div>
                     </div>
                 `;
             }
+            return `
+                <div class="expanded-section">
+                    <div class="expanded-icon">👤</div>
+                    <div class="expanded-text">
+                        <div class="expanded-label">Acceso a la Cuenta</div>
+                        <div class="expanded-value">${escapeHtml(meta.pinNote)}</div>
+                    </div>
+                </div>
+            `;
         }
 
         function renderPlatforms() {
             const container = document.getElementById('platformsList');
+            const sorted = getSortedPlatforms();
 
-            // Ordena siempre de mayor a menor precio mensual antes de renderizar.
-            // Si cambiás cualquier precio arriba, el orden se recalcula solo.
-            const sortedPlatforms = [...platformsData].sort(
-                (a, b) => parsePrice(b.monthlyPrice) - parsePrice(a.monthlyPrice)
-            );
+            if (sorted.length === 0) {
+                container.innerHTML = '<div class="loading-box">Todavía no hay plataformas publicadas.</div>';
+                return;
+            }
 
-            container.innerHTML = sortedPlatforms.map(platform => `
-                <div class="platform-card" data-id="${platform.id}" onclick="toggleCard('${platform.id}')">
-                    <div class="platform-icon ${platform.iconClass}">
-                        <img src="${platform.iconImage}" alt="${platform.name}">
-                    </div>
-                    <div class="platform-info">
-                        <div class="platform-name">${platform.name}</div>
-                        ${platform.detail ? `<div class="platform-detail">${platform.detail}</div>` : ''}
-                    </div>
-                    <div class="price-box price-monthly">${platform.monthlyPrice}</div>
-                    <div class="price-box price-quarterly">${platform.quarterlyPrice}</div>
-                    <div class="card-expanded">
-                        <div class="expanded-divider"></div>
-                        <div class="expanded-content">
-                            <div class="expanded-section">
-                                <div class="expanded-icon">🏆</div>
-                                <div class="expanded-text">
-                                    <div class="expanded-label">Plan Incluido</div>
-                                    <div class="expanded-value"><strong>${platform.planName}</strong></div>
-                                </div>
-                            </div>
-                            <div class="expanded-section">
-                                <div class="expanded-icon">📋</div>
-                                <div class="expanded-text">
-                                    <div class="expanded-label">Qué incluye</div>
-                                    <div class="expanded-value">${platform.planDescription}</div>
-                                </div>
-                            </div>
-                            ${platform.hasPin ? `
-                            <div class="expanded-section">
-                                <div class="expanded-icon">👤</div>
-                                <div class="expanded-text">
-                                    <div class="expanded-label">Tipo de Cuenta</div>
-                                    <div class="expanded-value">
-                                        <strong>Cuenta compartida</strong> — Vos accedés a un perfil privado dentro de una cuenta principal.
+            container.innerHTML = sorted.map((item) => {
+                const meta = getPlatformMeta(item);
+                const detail = formatDeviceDetail(item.deviceType);
+                const customStyle = !meta.iconClass ? `style="--card-color: ${escapeHtml(meta.colorHex)}; --card-color-secondary: ${escapeHtml(meta.colorHex)};"` : '';
+                const safeId = escapeHtml(item.id);
+                const isSelectedInSim = !!simSelections[item.id];
+
+                return `
+                    <div class="platform-card ${meta.iconClass}" ${customStyle} data-id="${safeId}" onclick="toggleCard('${safeId}')">
+                        <div class="platform-icon ${meta.isManagerLogo ? 'has-logo-contain' : ''}">
+                            ${renderIconInner(meta, item.platform)}
+                        </div>
+                        <div class="platform-info">
+                            <div class="platform-name">${escapeHtml(item.platform)}</div>
+                            ${detail ? `<div class="platform-detail">${escapeHtml(detail)}</div>` : ''}
+                        </div>
+                        <div class="price-box price-monthly">${formatARS(item.monthlyPrice)}</div>
+                        <div class="price-box price-quarterly">${formatARS(item.quarterlyPrice)}</div>
+                        <div class="card-expanded">
+                            <div class="expanded-divider"></div>
+                            <div class="expanded-content">
+                                <div class="expanded-section">
+                                    <div class="expanded-icon">🏆</div>
+                                    <div class="expanded-text">
+                                        <div class="expanded-label">Plan Incluido</div>
+                                        <div class="expanded-value"><strong>${escapeHtml(meta.planName)}</strong></div>
                                     </div>
                                 </div>
+                                <div class="expanded-section">
+                                    <div class="expanded-icon">📋</div>
+                                    <div class="expanded-text">
+                                        <div class="expanded-label">Qué incluye</div>
+                                        <div class="expanded-value">${escapeHtml(meta.planDescription)}</div>
+                                    </div>
+                                </div>
+                                ${meta.hasPin ? `
+                                <div class="expanded-section">
+                                    <div class="expanded-icon">👤</div>
+                                    <div class="expanded-text">
+                                        <div class="expanded-label">Tipo de Cuenta</div>
+                                        <div class="expanded-value"><strong>Cuenta compartida</strong> — Accedés a un perfil privado dentro de una cuenta principal.</div>
+                                    </div>
+                                </div>
+                                ` : ''}
+                                ${getPinSection(meta)}
+                                <button type="button" class="add-to-sim-inline" onclick="event.stopPropagation(); quickAddToSimulator('${safeId}')">
+                                    ${isSelectedInSim ? '✅ Ya está en tu simulador — Ver combo ↓' : '🧮 Sumar al simulador de promos'}
+                                </button>
                             </div>
-                            ` : ''}
-                            ${getPinSection(platform)}
                         </div>
                     </div>
-                </div>
-            `).join('');
+                `;
+            }).join('');
         }
 
         function toggleCard(id) {
@@ -901,10 +1718,10 @@
                 return;
             }
 
-            allCards.forEach(card => card.classList.remove('active'));
+            allCards.forEach((card) => card.classList.remove('active'));
             container.classList.remove('has-active');
 
-            const targetCard = container.querySelector(`[data-id="${id}"]`);
+            const targetCard = container.querySelector(`[data-id="${CSS.escape(id)}"]`);
             if (targetCard) {
                 targetCard.classList.add('active');
                 container.classList.add('has-active');
@@ -913,30 +1730,448 @@
                 setTimeout(() => {
                     const rect = targetCard.getBoundingClientRect();
                     const scrollTop = window.pageYOffset || document.documentElement.scrollTop;
-                    const cardTop = rect.top + scrollTop;
-                    const viewportHeight = window.innerHeight;
-                    const cardHeight = rect.height;
-                    const targetScroll = cardTop - (viewportHeight / 2) + (cardHeight / 2);
-
-                    window.scrollTo({
-                        top: Math.max(0, targetScroll),
-                        behavior: 'smooth'
-                    });
+                    const targetScroll = rect.top + scrollTop - (window.innerHeight / 2) + (rect.height / 2);
+                    window.scrollTo({ top: Math.max(0, targetScroll), behavior: 'smooth' });
                 }, 100);
             }
         }
 
         function closeCard() {
             const container = document.getElementById('platformsList');
-            const allCards = container.querySelectorAll('.platform-card');
-            allCards.forEach(card => card.classList.remove('active'));
+            container.querySelectorAll('.platform-card').forEach((c) => c.classList.remove('active'));
             container.classList.remove('has-active');
             activeCardId = null;
         }
 
-        document.addEventListener('keydown', (e) => {
-            if (e.key === 'Escape') closeCard();
-        });
+        function quickAddToSimulator(itemId) {
+            if (!simSelections[itemId]) simSelections[itemId] = 1;
+            closeCard();
+            renderSimulator();
+            const simEl = document.getElementById('simulador');
+            if (simEl) simEl.scrollIntoView({ behavior: 'smooth', block: 'start' });
+        }
+
+        // =========================================================
+        // Simulador Interactivo + Consulta de PIN
+        // =========================================================
+
+        function setClientMode(mode) {
+            simClientMode = mode;
+            document.getElementById('btnModeNew').classList.toggle('active', mode === 'new');
+            document.getElementById('btnModeExisting').classList.toggle('active', mode === 'existing');
+            document.getElementById('newClientPanel').style.display = mode === 'new' ? 'block' : 'none';
+            document.getElementById('existingClientPanel').style.display = mode === 'existing' ? 'block' : 'none';
+
+            if (mode === 'existing' && !verifiedClient) {
+                setTimeout(() => {
+                    const pinInput = document.getElementById('clientPinInput');
+                    if (pinInput) pinInput.focus();
+                }, 50);
+            }
+            renderSimulator();
+        }
+
+        function setSimDuration(months) {
+            simDuration = months;
+            document.getElementById('btnDur1').classList.toggle('active', months === 1);
+            document.getElementById('btnDur3').classList.toggle('active-gold', months === 3);
+            renderSimulator();
+        }
+
+        function updateDurationLabels() {
+            const base3m = getBaseTime3mDiscount();
+            const btn3 = document.getElementById('btnDur3');
+            if (btn3) {
+                btn3.textContent = base3m.percent > 0 ? `🔥 x 3 Meses (-${base3m.percent}%)` : '🔥 x 3 Meses';
+            }
+        }
+
+        async function lookupClientPin() {
+            const input = document.getElementById('clientPinInput');
+            const btn = document.getElementById('verifyPinBtn');
+            const errorBox = document.getElementById('pinErrorBox');
+            const pin = (input.value || '').replace(/\D/g, '').trim();
+
+            errorBox.style.display = 'none';
+
+            if (!/^\d{4}$/.test(pin)) {
+                errorBox.textContent = '⚠️ Ingresá los 4 dígitos de tu PIN de perfil.';
+                errorBox.style.display = 'block';
+                return;
+            }
+
+            btn.disabled = true;
+            btn.textContent = '...';
+
+            try {
+                const doc = await db.collection('publicClients').doc(pin).get();
+                if (!doc.exists) {
+                    verifiedClient = null;
+                    errorBox.textContent = '❌ No encontramos un cliente con ese PIN. Revisalo o consultame por WhatsApp.';
+                    errorBox.style.display = 'block';
+                } else {
+                    const data = doc.data() || {};
+                    verifiedClient = {
+                        pin,
+                        firstName: data.firstName || 'Cliente',
+                        platformHistory: Array.isArray(data.platformHistory) ? data.platformHistory : [],
+                        hasCompletedFirstPurchase: data.hasCompletedFirstPurchase !== false
+                    };
+                    renderClientGreeting();
+                }
+            } catch (err) {
+                console.error('Error consultando PIN:', err);
+                errorBox.textContent = '⚠️ No pudimos verificar tu PIN ahora. Intentá de nuevo en unos segundos.';
+                errorBox.style.display = 'block';
+            } finally {
+                btn.disabled = false;
+                btn.textContent = 'Verificar';
+                renderSimulator();
+            }
+        }
+
+        function resetVerifiedPin() {
+            verifiedClient = null;
+            document.getElementById('clientGreetingBox').style.display = 'none';
+            document.getElementById('pinInputWrap').style.display = 'block';
+            const input = document.getElementById('clientPinInput');
+            input.value = '';
+            input.focus();
+            renderSimulator();
+        }
+
+        function buildEligibilityLines(client, isNewClient) {
+            const lines = [];
+            const promos = catalogData.promos || [];
+            const history = client && Array.isArray(client.platformHistory) ? client.platformHistory : [];
+
+            promos.forEach((p) => {
+                if (p.scope === 'first_time_client') {
+                    if (isNewClient || !client || !client.hasCompletedFirstPurchase) {
+                        lines.push(`✅ <strong>${escapeHtml(p.name)}</strong> (${escapeHtml(getPromoRateSummary(p))}) — Disponible para vos.`);
+                    } else {
+                        lines.push(`🔒 <strong>${escapeHtml(p.name)}</strong> — Exclusiva para primera compra de clientes nuevos.`);
+                    }
+                } else if (p.scope === 'first_time_platform') {
+                    if (isNewClient || history.length === 0) {
+                        lines.push(`✅ <strong>${escapeHtml(p.name)}</strong> (${escapeHtml(getPromoRateSummary(p))}) — Aplica en todas las apps (1er mes).`);
+                    } else {
+                        lines.push(`✅ <strong>${escapeHtml(p.name)}</strong> (${escapeHtml(getPromoRateSummary(p))}) — Disponible en las apps marcadas con <strong>🆕 1ra vez</strong> (1er mes).`);
+                    }
+                } else {
+                    lines.push(`✅ <strong>${escapeHtml(p.name)}</strong> (${escapeHtml(getPromoRateSummary(p))}) — ${escapeHtml(getPromoScopeText(p.scope))}.`);
+                }
+            });
+
+            const s = catalogData.discountSettings || {};
+            if (s.volumeEnabled && s.volumeTiers && Number(s.volumeTiers[3] || 0) > 0) {
+                lines.push(`✅ <strong>Descuento por cantidad:</strong> desde ${s.volumeTiers[3]}% (3 apps) hasta ${s.volumeTiers[7]}% (7+ apps) en modalidad Por Mes.`);
+            }
+            if (s.time3mEnabled && Number(s.time3mPercent || 0) > 0) {
+                lines.push(`✅ <strong>Descuento Trimestral:</strong> ${s.time3mPercent}% OFF contratando x 3 Meses.`);
+            }
+
+            return lines;
+        }
+
+        function renderClientGreeting() {
+            const box = document.getElementById('clientGreetingBox');
+            const pinWrap = document.getElementById('pinInputWrap');
+            if (!verifiedClient) {
+                box.style.display = 'none';
+                pinWrap.style.display = 'block';
+                return;
+            }
+
+            pinWrap.style.display = 'none';
+            box.style.display = 'block';
+            const lines = buildEligibilityLines(verifiedClient, false);
+
+            box.innerHTML = `
+                <div class="client-greeting-top">
+                    <div class="client-greeting-name">¡Hola, ${escapeHtml(verifiedClient.firstName)}! 👋</div>
+                    <button type="button" class="change-pin-btn" onclick="resetVerifiedPin()">Cambiar PIN</button>
+                </div>
+                <div style="font-size: 0.75rem; color: rgba(255,255,255,0.8);">Estas son las promos disponibles para tu cuenta:</div>
+                <div class="promo-eligibility-list">
+                    ${lines.map((l) => `<div>${l}</div>`).join('')}
+                </div>
+            `;
+        }
+
+        function renderNewClientPromosInfo() {
+            const box = document.getElementById('newClientPromosInfo');
+            if (!box) return;
+            const lines = buildEligibilityLines(null, true);
+            if (lines.length === 0) {
+                box.style.display = 'none';
+                return;
+            }
+            box.style.display = 'block';
+            box.innerHTML = `
+                <div style="font-weight: 700; color: var(--neon-blue); margin-bottom: 5px;">✨ Promos disponibles para vos:</div>
+                <div class="promo-eligibility-list">${lines.map((l) => `<div>${l}</div>`).join('')}</div>
+            `;
+        }
+
+        function toggleSimPlatform(itemId) {
+            if (simSelections[itemId]) delete simSelections[itemId];
+            else simSelections[itemId] = 1;
+            renderSimulator();
+        }
+
+        function changeSimQty(itemId, delta) {
+            const current = simSelections[itemId] || 1;
+            const next = current + delta;
+            if (next <= 0) delete simSelections[itemId];
+            else if (next <= 5) simSelections[itemId] = next;
+            renderSimulator();
+        }
+
+        function getActiveSimClientContext() {
+            if (simClientMode === 'existing' && verifiedClient) {
+                return { isNewClient: false, client: verifiedClient };
+            }
+            if (simClientMode === 'existing' && !verifiedClient) {
+                // Hasta que valide su PIN, no mostrar promos exclusivas de cliente nuevo
+                return { isNewClient: false, client: { platformHistory: [], hasCompletedFirstPurchase: true } };
+            }
+            return { isNewClient: true, client: null };
+        }
+
+        function renderSimulator() {
+            updateDurationLabels();
+            renderNewClientPromosInfo();
+            if (simClientMode === 'existing' && verifiedClient) renderClientGreeting();
+
+            const grid = document.getElementById('simPlatformsGrid');
+            const summaryEl = document.getElementById('simSummary');
+            const sorted = getSortedPlatforms();
+
+            if (sorted.length === 0) {
+                grid.innerHTML = '<div class="sim-summary-empty">Cargando plataformas...</div>';
+                return;
+            }
+
+            // Limpiar selecciones de plataformas que ya no existan en el catálogo
+            const validIds = new Set(sorted.map((p) => p.id));
+            Object.keys(simSelections).forEach((id) => {
+                if (!validIds.has(id)) delete simSelections[id];
+            });
+
+            const { isNewClient, client } = getActiveSimClientContext();
+            const hasFirstTimePlatformPromo = (catalogData.promos || []).some((p) => p.scope === 'first_time_platform');
+            const clientHistory = (simClientMode === 'existing' && verifiedClient) ? verifiedClient.platformHistory : [];
+
+            grid.innerHTML = sorted.map((item) => {
+                const meta = getPlatformMeta(item);
+                const detail = formatDeviceDetail(item.deviceType);
+                const qty = simSelections[item.id] || 0;
+                const isSelected = qty > 0;
+                const safeId = escapeHtml(item.id);
+                const displayPrice = simDuration === 3 ? item.quarterlyPrice : item.monthlyPrice;
+
+                let tagHtml = '';
+                if (simClientMode === 'existing' && verifiedClient) {
+                    if (clientHistory.includes(item.platform)) {
+                        tagHtml = '<span class="sim-tag sim-tag-used">Ya la contrataste</span>';
+                    } else if (hasFirstTimePlatformPromo && simDuration === 1) {
+                        const eligible = (catalogData.promos || []).some((p) =>
+                            p.scope === 'first_time_platform' &&
+                            (!p.platforms.length || p.platforms.includes(item.platform))
+                        );
+                        if (eligible) tagHtml = '<span class="sim-tag sim-tag-new">🆕 Promo 1ra vez</span>';
+                    }
+                } else if (simClientMode === 'new' && hasFirstTimePlatformPromo && simDuration === 1) {
+                    const eligible = (catalogData.promos || []).some((p) =>
+                        p.scope === 'first_time_platform' &&
+                        (!p.platforms.length || p.platforms.includes(item.platform))
+                    );
+                    if (eligible) tagHtml = '<span class="sim-tag sim-tag-new">🆕 Promo 1er mes</span>';
+                }
+
+                return `
+                    <div class="sim-item ${isSelected ? 'selected' : ''}" onclick="toggleSimPlatform('${safeId}')">
+                        <div class="sim-check">${isSelected ? '✓' : ''}</div>
+                        <div class="sim-item-icon ${meta.isManagerLogo ? 'has-logo-contain' : ''}">
+                            ${renderIconInner(meta, item.platform)}
+                        </div>
+                        <div class="sim-item-main">
+                            <div class="sim-item-title">
+                                <span>${escapeHtml(item.platform)} ${detail ? `<span style="opacity:0.75;font-weight:500;">${escapeHtml(detail)}</span>` : ''}</span>
+                                ${tagHtml}
+                            </div>
+                        </div>
+                        ${isSelected ? `
+                        <div class="sim-qty-ctrl" onclick="event.stopPropagation()">
+                            <button type="button" class="sim-qty-btn" onclick="changeSimQty('${safeId}', -1)">−</button>
+                            <span class="sim-qty-val">${qty}</span>
+                            <button type="button" class="sim-qty-btn" onclick="changeSimQty('${safeId}', 1)">+</button>
+                        </div>
+                        ` : ''}
+                        <div class="sim-item-price ${simDuration === 3 ? 'gold' : ''}">${formatARS(displayPrice)}</div>
+                    </div>
+                `;
+            }).join('');
+
+            // Construir items seleccionados y calcular precio
+            const selectedItems = sorted
+                .filter((item) => simSelections[item.id] > 0)
+                .map((item) => ({
+                    ...item,
+                    quantity: simSelections[item.id],
+                    durationMonths: simDuration
+                }));
+
+            if (selectedItems.length === 0) {
+                summaryEl.innerHTML = '<div class="sim-summary-empty">Tocá las plataformas que te interesan para ver el precio final con tus promos aplicadas.</div>';
+                return;
+            }
+
+            if (simClientMode === 'existing' && !verifiedClient) {
+                summaryEl.innerHTML = `
+                    <div class="sim-nudge" style="margin-top:0; margin-bottom:10px;">
+                        🔑 Ingresá tu PIN arriba y tocá <strong>Verificar</strong> para calcular tus promos personalizadas.
+                    </div>
+                ` + renderSummaryContentHtml(evaluateSimPricing(selectedItems, client, isNewClient));
+                return;
+            }
+
+            const pricing = evaluateSimPricing(selectedItems, client, isNewClient);
+            summaryEl.innerHTML = renderSummaryContentHtml(pricing);
+        }
+
+        function renderSummaryContentHtml(pricing) {
+            const linesHtml = pricing.items.map((item) => {
+                const detail = formatDeviceDetail(item.deviceType);
+                const qtyText = item.quantity > 1 ? ` ×${item.quantity}` : '';
+                return `
+                    <div class="sim-line">
+                        <div>
+                            <strong>${escapeHtml(item.platform)}</strong> ${detail ? `<span style="opacity:0.75;">${escapeHtml(detail)}</span>` : ''}${qtyText}
+                            ${item.discountLabel ? `<div><span class="sim-line-discount">${escapeHtml(item.discountLabel)}</span></div>` : ''}
+                        </div>
+                        <div style="text-align:right; white-space:nowrap;">
+                            ${item.discount > 0 ? `<span class="sim-old-price">${formatARS(item.itemSubtotal)}</span>` : ''}
+                            <strong style="color:${item.discount > 0 ? 'var(--neon-green)' : '#ffffff'};">${formatARS(item.total)}</strong>
+                        </div>
+                    </div>
+                `;
+            }).join('');
+
+            const discountsHtml = pricing.discountBreakdown.map((d) => `
+                <div class="sim-discount-row">
+                    <span>🏷️ ${escapeHtml(d.label)}</span>
+                    <span>−${formatARS(d.amount)}</span>
+                </div>
+            `).join('');
+
+            let nudgeHtml = '';
+            const s = catalogData.discountSettings || {};
+            if (simDuration === 1 && s.volumeEnabled && pricing.distinctPlatforms1m === 2 && Number((s.volumeTiers || {})[3] || 0) > 0) {
+                nudgeHtml = `<div class="sim-nudge">💡 ¡Sumá 1 plataforma más y activás ${s.volumeTiers[3]}% OFF por cantidad (o más si aplica promo)!</div>`;
+            } else if (simDuration === 3 && (catalogData.promos || []).some((p) => p.scope !== 'all_any')) {
+                nudgeHtml = `<div class="sim-nudge">ℹ️ En modalidad x 3 Meses se aplica el descuento trimestral. Las promos de 1er mes aplican en Por Mes.</div>`;
+            }
+
+            return `
+                ${linesHtml}
+                ${discountsHtml}
+                ${nudgeHtml}
+                <div class="sim-total-row">
+                    <div>
+                        <div class="sim-total-label">Total estimado</div>
+                        ${pricing.totalDiscount > 0 ? `<div style="font-size:0.74rem; color:var(--neon-green); font-weight:700;">¡Ahorrás ${formatARS(pricing.totalDiscount)}!</div>` : ''}
+                    </div>
+                    <div class="sim-total-value">${formatARS(pricing.grandTotal)}</div>
+                </div>
+                <button type="button" class="sim-wa-btn" onclick="sendSimulationToWhatsApp()">
+                    📲 Enviar pedido por WhatsApp
+                </button>
+            `;
+        }
+
+        function sendSimulationToWhatsApp() {
+            const sorted = getSortedPlatforms();
+            const selectedItems = sorted
+                .filter((item) => simSelections[item.id] > 0)
+                .map((item) => ({
+                    ...item,
+                    quantity: simSelections[item.id],
+                    durationMonths: simDuration
+                }));
+
+            if (selectedItems.length === 0) return;
+
+            const { isNewClient, client } = getActiveSimClientContext();
+            const pricing = evaluateSimPricing(selectedItems, client, isNewClient);
+            const monthName = MONTH_NAMES[new Date().getMonth()];
+
+            let clientLine = '🆕 Cliente nuevo';
+            if (simClientMode === 'existing' && verifiedClient) {
+                clientLine = `🔑 ${verifiedClient.firstName} (PIN: ${verifiedClient.pin})`;
+            } else if (simClientMode === 'existing') {
+                clientLine = '🔑 Ya soy cliente (PIN sin verificar)';
+            } else {
+                const typedName = (document.getElementById('newClientNameInput').value || '').trim();
+                if (typedName) clientLine = `🆕 ${typedName} (Cliente nuevo)`;
+            }
+
+            const durationLine = simDuration === 3 ? 'x 3 Meses (Trimestral)' : 'Por Mes (1 mes)';
+
+            const itemLines = pricing.items.map((item) => {
+                const detail = formatDeviceDetail(item.deviceType);
+                const qtyText = item.quantity > 1 ? ` (x${item.quantity})` : '';
+                const promoText = item.discountLabel ? ` [${item.discountLabel}]` : '';
+                return `• ${item.platform}${detail ? ' ' + detail : ''}${qtyText}: ${formatARS(item.total)}${promoText}`;
+            }).join('\n');
+
+            const promoLines = pricing.discountBreakdown.length > 0
+                ? `\n🏷️ *Promos aplicadas:*\n` + pricing.discountBreakdown.map((d) => `• ${d.label}: -${formatARS(d.amount)}`).join('\n')
+                : '';
+
+            const message =
+                `¡Hola! Armé mi pedido desde el catálogo de *Oferta Streaming (${monthName})*:\n\n` +
+                `👤 *Cliente:* ${clientLine}\n` +
+                `📅 *Modalidad:* ${durationLine}\n\n` +
+                `📺 *Plataformas elegidas:*\n${itemLines}\n` +
+                `${promoLines}\n\n` +
+                (pricing.totalDiscount > 0
+                    ? `💵 Subtotal: ${formatARS(pricing.subtotal)}\n🎉 Ahorro: -${formatARS(pricing.totalDiscount)}\n`
+                    : '') +
+                `✅ *Total estimado: ${formatARS(pricing.grandTotal)}*\n\n` +
+                `¿Me confirmás para activar?`;
+
+            const url = `https://wa.me/${WHATSAPP_NUMBER}?text=${encodeURIComponent(message)}`;
+            window.open(url, '_blank', 'noopener');
+        }
+
+        // =========================================================
+        // Conexión en tiempo real a Firestore (solo catálogo público)
+        // =========================================================
+
+        function initCatalogListener() {
+            db.collection('publicCatalog').doc('current').onSnapshot((doc) => {
+                if (!doc.exists) {
+                    document.getElementById('platformsList').innerHTML =
+                        '<div class="loading-box">⏳ Catálogo aún no publicado. Abrí el Manager para sincronizarlo.</div>';
+                    return;
+                }
+                const data = doc.data() || {};
+                catalogData = {
+                    platforms: Array.isArray(data.platforms) ? data.platforms : [],
+                    promos: Array.isArray(data.promos) ? data.promos : [],
+                    discountSettings: data.discountSettings || catalogData.discountSettings
+                };
+                renderPromosShowcase();
+                renderPlatforms();
+                renderSimulator();
+            }, (error) => {
+                console.error('Error leyendo catálogo público:', error);
+                document.getElementById('platformsList').innerHTML =
+                    '<div class="loading-box">⚠️ No se pudo conectar con el catálogo. Verificá tu conexión o intentá recargar.</div>';
+            });
+        }
 
         function generateStars() {
             const starsContainer = document.getElementById('stars');
@@ -952,8 +2187,20 @@
             }
         }
 
-        renderPlatforms();
+        document.addEventListener('keydown', (e) => {
+            if (e.key === 'Escape') closeCard();
+        });
+
+        document.getElementById('clientPinInput').addEventListener('keydown', (e) => {
+            if (e.key === 'Enter') {
+                e.preventDefault();
+                lookupClientPin();
+            }
+        });
+
+        setAutomaticMonth();
         generateStars();
+        initCatalogListener();
     </script>
 </body>
 </html>
