@@ -2149,16 +2149,13 @@
                 </div>
             `).join('');
 
+            const s = catalogData.discountSettings || {};
             let nudgeHtml = '';
             if (pricing.missingComboHints && pricing.missingComboHints.length > 0) {
                 const h = pricing.missingComboHints[0];
                 nudgeHtml = `<div class="sim-nudge">💡 ¡Sumá <strong>${escapeHtml(h.missingLabels.join(' + '))}</strong> y activás <strong>${escapeHtml(h.promoName)} (-${h.percent}%)</strong>!</div>`;
-            }
-
-            let nudgeHtml = '';
-            const s = catalogData.discountSettings || {};
             } else if (simDuration === 1 && s.volumeEnabled && pricing.distinctPlatforms1m === 2 && Number((s.volumeTiers || {})[3] || 0) > 0) {
-                nudgeHtml = `<div class="sim-nudge">💡 ¡Sumá 1 plataforma más y activás ${s.volumeTiers[3]}% OFF por cantidad (o más si aplica promo)!</div>`;    
+                nudgeHtml = `<div class="sim-nudge">💡 ¡Sumá 1 plataforma más y activás ${s.volumeTiers[3]}% OFF por cantidad (o más si aplica promo)!</div>`;
             } else if (simDuration === 3 && (catalogData.promos || []).some((p) => p.scope !== 'all_any')) {
                 nudgeHtml = `<div class="sim-nudge">ℹ️ En modalidad x 3 Meses se aplica el descuento trimestral. Las promos de 1er mes aplican en Por Mes.</div>`;
             }
