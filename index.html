@@ -27,6 +27,7 @@
 
         html {
             scroll-behavior: smooth;
+            scrollbar-gutter: stable;
         }
 
         body {
@@ -36,6 +37,10 @@
             min-height: 100vh;
             overflow-x: hidden;
             line-height: 1.45;
+        }
+
+        body.splash-locked {
+            overflow: hidden;
         }
 
         /* Fondo animado */
@@ -69,12 +74,401 @@
             50% { opacity: 0.95; }
         }
 
-        /* Contenedor principal ancho */
+        /* =====================================================
+           SPLASH LOADER ORBITAL
+           ===================================================== */
+        .splash-loader {
+            position: fixed;
+            inset: 0;
+            z-index: 12000;
+            display: block;
+            pointer-events: auto;
+        }
+
+        .splash-loader.hidden {
+            display: none;
+        }
+
+        .splash-loader.docking {
+            pointer-events: none;
+        }
+
+        .splash-backdrop {
+            position: fixed;
+            inset: 0;
+            background:
+                radial-gradient(circle at 50% 42%, rgba(0, 212, 255, 0.2), transparent 44%),
+                radial-gradient(circle at 22% 24%, rgba(255, 45, 149, 0.15), transparent 45%),
+                radial-gradient(circle at 78% 76%, rgba(184, 41, 221, 0.16), transparent 46%),
+                var(--dark-bg);
+            opacity: 1;
+            transition: opacity 0.55s ease;
+        }
+
+        .splash-loader.docking .splash-backdrop {
+            opacity: 0;
+        }
+
+        .splash-stage {
+            position: fixed;
+            top: 42%;
+            left: 50%;
+            width: 360px;
+            height: 360px;
+            transform: translate(-50%, -50%);
+            pointer-events: none;
+            opacity: 1;
+            transition: opacity 0.3s ease;
+        }
+
+        .splash-loader.docking .splash-stage {
+            opacity: 0;
+        }
+
+        .orbit-ring {
+            position: absolute;
+            top: 50%;
+            left: 50%;
+            width: 340px;
+            height: 132px;
+            transform: translate(-50%, -50%) rotate(-24deg);
+            overflow: visible;
+            pointer-events: none;
+        }
+
+        .orbit-ring-back { z-index: 15; }
+        .orbit-ring-front { z-index: 25; }
+
+        .splash-orb {
+            position: fixed;
+            z-index: 20;
+            border-radius: 50%;
+            background: radial-gradient(circle at 30% 25%, rgba(0, 212, 255, 0.28), rgba(10, 14, 39, 0.96) 72%);
+            border: 2px solid rgba(0, 212, 255, 0.55);
+            box-shadow:
+                0 0 38px rgba(0, 212, 255, 0.42),
+                0 0 70px rgba(255, 45, 149, 0.25),
+                inset 0 0 18px rgba(255, 255, 255, 0.08);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            overflow: hidden;
+            padding: 8px;
+            will-change: left, top, width, height, opacity;
+        }
+
+        .splash-loader.docking .splash-orb {
+            border-width: 1px;
+            border-color: rgba(255, 255, 255, 0.16);
+            box-shadow: 0 2px 10px rgba(0, 0, 0, 0.3);
+            padding: 4px;
+        }
+
+        .splash-orb-img {
+            width: 100%;
+            height: 100%;
+            object-fit: contain;
+            border-radius: 50%;
+        }
+
+        .splash-orb-fallback {
+            font-size: 40px;
+            align-items: center;
+            justify-content: center;
+        }
+
+        .orbit-device {
+            position: absolute;
+            top: 50%;
+            left: 50%;
+            width: 44px;
+            height: 44px;
+            margin-left: -22px;
+            margin-top: -22px;
+            border-radius: 13px;
+            background: linear-gradient(145deg, rgba(16, 22, 56, 0.96), rgba(9, 13, 34, 0.96));
+            border: 1.5px solid rgba(0, 212, 255, 0.65);
+            color: #e0f2fe;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            box-shadow: 0 0 18px rgba(0, 212, 255, 0.4), 0 8px 18px rgba(0, 0, 0, 0.45);
+            will-change: transform, opacity;
+        }
+
+        .orbit-device svg {
+            width: 22px;
+            height: 22px;
+        }
+
+        #orbitPhone {
+            border-color: rgba(0, 212, 255, 0.78);
+            color: #7ee8ff;
+        }
+
+        #orbitLaptop {
+            border-color: rgba(184, 41, 221, 0.78);
+            color: #e9c4ff;
+        }
+
+        #orbitTv {
+            border-color: rgba(255, 45, 149, 0.8);
+            color: #ffb3d9;
+        }
+
+        .splash-welcome {
+            position: fixed;
+            top: calc(42% + 106px);
+            left: 50%;
+            transform: translateX(-50%);
+            width: min(90vw, 460px);
+            text-align: center;
+            z-index: 35;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            gap: 8px;
+            opacity: 1;
+            transition: opacity 0.3s ease;
+            pointer-events: none;
+        }
+
+        .splash-loader.docking .splash-welcome {
+            opacity: 0;
+        }
+
+        .splash-welcome-kicker {
+            font-size: 0.72rem;
+            font-weight: 800;
+            text-transform: uppercase;
+            letter-spacing: 2px;
+            color: var(--neon-green);
+            text-shadow: 0 0 12px rgba(0, 255, 136, 0.45);
+        }
+
+        .splash-welcome-title {
+            font-size: 1.45rem;
+            font-weight: 900;
+            line-height: 1.15;
+            background: linear-gradient(90deg, #ffffff 10%, var(--neon-blue) 55%, var(--neon-pink) 100%);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+        }
+
+        .splash-welcome-desc {
+            font-size: 0.84rem;
+            color: rgba(255, 255, 255, 0.8);
+            line-height: 1.5;
+            max-width: 400px;
+        }
+
+        .splash-loading-pill {
+            margin-top: 6px;
+            display: inline-flex;
+            align-items: center;
+            gap: 8px;
+            padding: 6px 14px;
+            border-radius: 999px;
+            background: rgba(255, 255, 255, 0.06);
+            border: 1px solid rgba(0, 212, 255, 0.3);
+            font-size: 0.74rem;
+            font-weight: 600;
+            color: rgba(255, 255, 255, 0.85);
+        }
+
+        .splash-pulse-dot {
+            width: 8px;
+            height: 8px;
+            border-radius: 50%;
+            background: var(--neon-green);
+            box-shadow: 0 0 10px var(--neon-green);
+            animation: pulseOrbDot 1.2s infinite;
+        }
+
+        @keyframes pulseOrbDot {
+            0%, 100% { transform: scale(1); opacity: 1; }
+            50% { transform: scale(1.45); opacity: 0.55; }
+        }
+
+        .splash-dots::after {
+            content: "";
+            animation: splashDots 1.2s steps(4, end) infinite;
+        }
+
+        @keyframes splashDots {
+            0% { content: ""; }
+            25% { content: "."; }
+            50% { content: ".."; }
+            75% { content: "..."; }
+        }
+
+        /* =====================================================
+           TOUR INTERACTIVO (SPOTLIGHT + FONDO DIFUMINADO)
+           ===================================================== */
+        .tour-layer {
+            display: none;
+            position: fixed;
+            inset: 0;
+            z-index: 11500;
+            pointer-events: none;
+        }
+
+        .tour-layer.active {
+            display: block;
+        }
+
+        .tour-curtain {
+            position: fixed;
+            background: rgba(4, 7, 22, 0.78);
+            backdrop-filter: blur(5px);
+            -webkit-backdrop-filter: blur(5px);
+            pointer-events: auto;
+        }
+
+        .tour-layer.tour-stepping .tour-curtain,
+        .tour-layer.tour-stepping .tour-ring {
+            transition: all 0.32s cubic-bezier(0.22, 1, 0.36, 1);
+        }
+
+        .tour-ring {
+            position: fixed;
+            border-radius: 16px;
+            border: 2px solid var(--neon-green);
+            box-shadow:
+                0 0 0 2px rgba(0, 255, 136, 0.22),
+                0 0 28px rgba(0, 255, 136, 0.5),
+                inset 0 0 16px rgba(0, 212, 255, 0.18);
+            pointer-events: none;
+            z-index: 11510;
+        }
+
+        .tour-card {
+            position: fixed;
+            z-index: 11520;
+            width: min(calc(100vw - 28px), 370px);
+            background: linear-gradient(155deg, rgba(16, 22, 58, 0.98), rgba(9, 13, 35, 0.98));
+            border: 1.5px solid rgba(0, 212, 255, 0.58);
+            border-radius: 18px;
+            padding: 18px 18px 16px;
+            box-shadow: 0 20px 55px rgba(0, 0, 0, 0.72), 0 0 28px rgba(0, 212, 255, 0.22);
+            pointer-events: auto;
+            transition: top 0.3s cubic-bezier(0.22, 1, 0.36, 1), left 0.3s cubic-bezier(0.22, 1, 0.36, 1), opacity 0.2s ease;
+        }
+
+        .tour-card-top {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            gap: 8px;
+            margin-bottom: 10px;
+        }
+
+        .tour-step-badge {
+            font-size: 0.69rem;
+            font-weight: 800;
+            text-transform: uppercase;
+            letter-spacing: 0.9px;
+            padding: 3px 10px;
+            border-radius: 999px;
+            background: rgba(0, 212, 255, 0.16);
+            border: 1px solid rgba(0, 212, 255, 0.45);
+            color: var(--neon-blue);
+        }
+
+        .tour-progress-dots {
+            display: flex;
+            gap: 5px;
+        }
+
+        .tour-dot {
+            width: 7px;
+            height: 7px;
+            border-radius: 50%;
+            background: rgba(255, 255, 255, 0.22);
+            transition: all 0.2s;
+        }
+
+        .tour-dot.active {
+            width: 18px;
+            border-radius: 999px;
+            background: var(--neon-green);
+            box-shadow: 0 0 8px rgba(0, 255, 136, 0.6);
+        }
+
+        .tour-card-title {
+            font-size: 1rem;
+            font-weight: 800;
+            color: #ffffff;
+            margin-bottom: 6px;
+            line-height: 1.25;
+        }
+
+        .tour-card-text {
+            font-size: 0.82rem;
+            color: rgba(255, 255, 255, 0.85);
+            line-height: 1.5;
+            margin-bottom: 16px;
+        }
+
+        .tour-card-actions {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            gap: 10px;
+        }
+
+        .tour-btn-skip {
+            padding: 9px 14px;
+            border-radius: 10px;
+            border: 1px solid rgba(255, 255, 255, 0.2);
+            background: rgba(255, 255, 255, 0.06);
+            color: rgba(255, 255, 255, 0.78);
+            font-family: inherit;
+            font-size: 0.8rem;
+            font-weight: 700;
+            cursor: pointer;
+            transition: all 0.18s;
+        }
+
+        .tour-btn-skip:hover {
+            background: rgba(255, 45, 149, 0.16);
+            border-color: rgba(255, 45, 149, 0.5);
+            color: #ffffff;
+        }
+
+        .tour-btn-next {
+            flex: 1;
+            padding: 10px 16px;
+            border-radius: 10px;
+            border: none;
+            background: linear-gradient(135deg, var(--neon-green), var(--neon-blue));
+            color: #080b1f;
+            font-family: inherit;
+            font-size: 0.84rem;
+            font-weight: 900;
+            cursor: pointer;
+            box-shadow: 0 0 18px rgba(0, 255, 136, 0.32);
+            transition: transform 0.15s, filter 0.15s;
+        }
+
+        .tour-btn-next:hover {
+            filter: brightness(1.06);
+            transform: translateY(-1px);
+        }
+
+        /* =====================================================
+           CONTENEDOR PRINCIPAL Y CATÁLOGO
+           ===================================================== */
         .page-shell {
             max-width: 1220px;
             width: 100%;
             margin: 0 auto;
             padding: 20px 22px 90px;
+            transition: opacity 0.45s ease;
+        }
+
+        .page-shell.splash-hidden {
+            opacity: 0;
         }
 
         /* Header compacto y horizontal */
@@ -99,15 +493,31 @@
             gap: 14px;
         }
 
-        .brand-logo {
+        .brand-logo-wrap {
             width: 48px;
             height: 48px;
-            border-radius: 13px;
-            object-fit: contain;
+            border-radius: 50%;
             background: rgba(255, 255, 255, 0.06);
-            border: 1px solid rgba(255, 255, 255, 0.15);
+            border: 1px solid rgba(255, 255, 255, 0.16);
             padding: 4px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            overflow: hidden;
             flex-shrink: 0;
+        }
+
+        .brand-logo {
+            width: 100%;
+            height: 100%;
+            border-radius: 50%;
+            object-fit: contain;
+        }
+
+        .brand-logo-fallback {
+            font-size: 1.4rem;
+            align-items: center;
+            justify-content: center;
         }
 
         .brand-title {
@@ -153,7 +563,30 @@
         .topbar-actions {
             display: flex;
             align-items: center;
-            gap: 10px;
+            gap: 8px;
+        }
+
+        .tour-replay-btn {
+            display: inline-flex;
+            align-items: center;
+            gap: 6px;
+            padding: 9px 13px;
+            border-radius: 12px;
+            background: rgba(0, 212, 255, 0.12);
+            border: 1px solid rgba(0, 212, 255, 0.42);
+            color: #c7f3ff;
+            font-family: inherit;
+            font-size: 0.8rem;
+            font-weight: 700;
+            cursor: pointer;
+            transition: all 0.2s;
+            white-space: nowrap;
+        }
+
+        .tour-replay-btn:hover {
+            background: rgba(0, 212, 255, 0.24);
+            color: #ffffff;
+            transform: translateY(-1px);
         }
 
         .wa-direct-link {
@@ -276,6 +709,11 @@
             grid-template-columns: 1fr 1fr;
             gap: 12px;
             align-items: start;
+        }
+
+        .control-box {
+            padding: 4px;
+            border-radius: 12px;
         }
 
         .control-group-label {
@@ -1187,7 +1625,7 @@
             position: fixed;
             top: 18px;
             right: 18px;
-            z-index: 1200;
+            z-index: 12500;
             padding: 11px 16px;
             border-radius: 12px;
             background: linear-gradient(135deg, rgba(0, 255, 136, 0.95), rgba(0, 212, 255, 0.95));
@@ -1265,19 +1703,23 @@
                 font-size: 1.2rem;
             }
 
-            .brand-logo {
+            .brand-logo-wrap {
                 width: 40px;
                 height: 40px;
             }
 
-            .wa-direct-link {
+            .topbar-actions {
                 width: 100%;
+            }
+
+            .wa-direct-link {
+                flex: 1;
                 justify-content: center;
                 padding: 8px 12px;
             }
 
-            .topbar-actions {
-                width: 100%;
+            .tour-replay-btn {
+                padding: 8px 12px;
             }
 
             .controls-top-row {
@@ -1329,6 +1771,31 @@
                 justify-content: center;
                 padding: 4px;
             }
+
+            .orbit-ring {
+                width: 270px;
+                height: 108px;
+            }
+
+            .orbit-device {
+                width: 38px;
+                height: 38px;
+                margin-left: -19px;
+                margin-top: -19px;
+            }
+
+            .orbit-device svg {
+                width: 19px;
+                height: 19px;
+            }
+
+            .splash-welcome-title {
+                font-size: 1.2rem;
+            }
+
+            .splash-welcome-desc {
+                font-size: 0.78rem;
+            }
         }
 
         @media (max-width: 360px) {
@@ -1338,16 +1805,115 @@
         }
     </style>
 </head>
-<body>
+<body class="splash-locked">
     <div class="bg-animation"></div>
     <div class="stars" id="stars"></div>
     <div class="toast" id="toast"></div>
 
-    <div class="page-shell">
+    <!-- SPLASH LOADER ORBITAL -->
+    <div id="splashLoader" class="splash-loader" aria-hidden="false">
+        <div class="splash-backdrop"></div>
+
+        <div class="splash-stage" id="splashStage">
+            <!-- Arco trasero -->
+            <svg class="orbit-ring orbit-ring-back" viewBox="0 0 360 140" aria-hidden="true">
+                <path d="M 18 70 A 162 50 0 0 1 342 70" fill="none" stroke="url(#orbitGradBack)" stroke-width="1.5" stroke-dasharray="4 6" />
+                <defs>
+                    <linearGradient id="orbitGradBack" x1="0%" y1="0%" x2="100%" y2="0%">
+                        <stop offset="0%" stop-color="#00d4ff" stop-opacity="0.15" />
+                        <stop offset="50%" stop-color="#ff2d95" stop-opacity="0.45" />
+                        <stop offset="100%" stop-color="#00d4ff" stop-opacity="0.15" />
+                    </linearGradient>
+                </defs>
+            </svg>
+
+            <!-- Arco delantero -->
+            <svg class="orbit-ring orbit-ring-front" viewBox="0 0 360 140" aria-hidden="true">
+                <path d="M 342 70 A 162 50 0 0 1 18 70" fill="none" stroke="url(#orbitGradFront)" stroke-width="1.8" />
+                <defs>
+                    <linearGradient id="orbitGradFront" x1="0%" y1="0%" x2="100%" y2="0%">
+                        <stop offset="0%" stop-color="#00d4ff" stop-opacity="0.2" />
+                        <stop offset="50%" stop-color="#00ff88" stop-opacity="0.75" />
+                        <stop offset="100%" stop-color="#ff2d95" stop-opacity="0.28" />
+                    </linearGradient>
+                </defs>
+            </svg>
+
+            <!-- Satélite 1: Celular -->
+            <div class="orbit-device" id="orbitPhone" title="Móvil">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round">
+                    <rect x="6" y="2" width="12" height="20" rx="2.5" />
+                    <line x1="10.5" y1="18.5" x2="13.5" y2="18.5" />
+                </svg>
+            </div>
+
+            <!-- Satélite 2: Notebook -->
+            <div class="orbit-device" id="orbitLaptop" title="Notebook">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round">
+                    <rect x="3" y="4" width="18" height="12" rx="2" />
+                    <path d="M 1.5 19 h 21" />
+                </svg>
+            </div>
+
+            <!-- Satélite 3: Smart TV -->
+            <div class="orbit-device" id="orbitTv" title="Smart TV">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round">
+                    <rect x="2" y="4" width="20" height="13" rx="2" />
+                    <line x1="8" y1="20" x2="16" y2="20" />
+                    <line x1="12" y1="17" x2="12" y2="20" />
+                </svg>
+            </div>
+        </div>
+
+        <!-- Logo redondo que aterriza en el header -->
+        <div class="splash-orb" id="splashOrb">
+            <img src="assets/unnamed.png" alt="FreshRiff Streaming" class="splash-orb-img" onerror="this.style.display='none'; this.nextElementSibling.style.display='flex';">
+            <span class="splash-orb-fallback" style="display: none;">🎬</span>
+        </div>
+
+        <!-- Mensaje de bienvenida -->
+        <div class="splash-welcome" id="splashWelcome">
+            <span class="splash-welcome-kicker">✨ Bienvenido al catálogo de</span>
+            <h1 class="splash-welcome-title">FreshRiff Streaming</h1>
+            <p class="splash-welcome-desc">Encontrá las plataformas con las series y películas que buscás, mirá las promos vigentes y armá tu combo al instante.</p>
+            <div class="splash-loading-pill">
+                <span class="splash-pulse-dot"></span>
+                <span>Cargando plataformas y promos<span class="splash-dots"></span></span>
+            </div>
+        </div>
+    </div>
+
+    <!-- TOUR GUIADO INTERACTIVO -->
+    <div id="tourLayer" class="tour-layer" aria-hidden="true">
+        <div class="tour-curtain" id="tourCurtainTop"></div>
+        <div class="tour-curtain" id="tourCurtainBottom"></div>
+        <div class="tour-curtain" id="tourCurtainLeft"></div>
+        <div class="tour-curtain" id="tourCurtainRight"></div>
+        <div class="tour-ring" id="tourRing"></div>
+
+        <div class="tour-card" id="tourCard" role="dialog" aria-modal="true">
+            <div class="tour-card-top">
+                <span class="tour-step-badge" id="tourStepBadge">Paso 1 de 5</span>
+                <div class="tour-progress-dots" id="tourProgressDots"></div>
+            </div>
+            <h3 class="tour-card-title" id="tourCardTitle"></h3>
+            <p class="tour-card-text" id="tourCardText"></p>
+            <div class="tour-card-actions">
+                <button type="button" class="tour-btn-skip" onclick="endCatalogTour()">Omitir</button>
+                <button type="button" class="tour-btn-next" id="tourNextBtn" onclick="nextTourStep()">Continuar →</button>
+            </div>
+        </div>
+    </div>
+
+    <!-- CONTENIDO PRINCIPAL DEL CATÁLOGO -->
+    <div class="page-shell splash-hidden" id="pageShell">
         <!-- HEADER COMPACTO -->
         <header class="topbar">
             <div class="brand-wrap">
-                <img src="assets/unnamed.png" alt="Logo" class="brand-logo" onerror="this.style.display='none'">
+                <div class="brand-logo-wrap" id="headerBrandLogo">
+                    <img src="assets/unnamed.png" alt="Logo" class="brand-logo" onerror="this.style.display='none'; this.nextElementSibling.style.display='flex';">
+                    <span class="brand-logo-fallback" style="display: none;">🎬</span>
+                </div>
                 <div>
                     <div class="brand-title">
                         <span class="brand-t1">OFERTA</span>
@@ -1358,6 +1924,9 @@
                 </div>
             </div>
             <div class="topbar-actions">
+                <button type="button" class="tour-replay-btn" onclick="startCatalogTour(true)" title="Ver cómo usar el catálogo paso a paso">
+                    ❓ Guía
+                </button>
                 <a href="https://wa.me/543735536700" class="wa-direct-link" target="_blank" rel="noopener">
                     💬 Consultá por WhatsApp
                 </a>
@@ -1373,7 +1942,7 @@
             <div>
                 <div class="controls-panel">
                     <div class="controls-top-row">
-                        <div>
+                        <div class="control-box" id="tourStepClientMode">
                             <span class="control-group-label">1. ¿Ya sos cliente?</span>
                             <div class="segmented-grid">
                                 <button type="button" class="seg-btn active" id="btnModeNew" onclick="setClientMode('new')">🆕 Soy nuevo</button>
@@ -1381,7 +1950,7 @@
                             </div>
                         </div>
 
-                        <div>
+                        <div class="control-box" id="tourStepDuration">
                             <span class="control-group-label">2. Modalidad de pago</span>
                             <div class="segmented-grid">
                                 <button type="button" class="seg-btn active" id="btnDur1" onclick="setSimDuration(1)">📅 Por Mes</button>
@@ -1403,7 +1972,7 @@
                     </div>
 
                     <!-- Filtros rápidos -->
-                    <div class="filter-row">
+                    <div class="filter-row" id="tourStepFilters">
                         <div class="filter-chips" id="deviceFilterChips">
                             <button type="button" class="filter-chip active" data-filter="all" onclick="setDeviceFilter('all')">Todas</button>
                             <button type="button" class="filter-chip" data-filter="tv" onclick="setDeviceFilter('tv')">📺 Para Smart TV</button>
@@ -1477,6 +2046,7 @@
 
     <script>
         const WHATSAPP_NUMBER = '543735536700';
+        const TOUR_STORAGE_KEY = 'fr_catalog_tour_done_v1';
 
         const MONTH_NAMES = [
             'Enero', 'Febrero', 'Marzo', 'Abril', 'Mayo', 'Junio',
@@ -1606,13 +2176,417 @@
             }
         };
 
-        let simClientMode = 'new';      // 'new' | 'existing'
-        let simDuration = 1;            // 1 | 3
-        let activeDeviceFilter = 'all'; // 'all' | 'tv' | 'mobile' | 'promo'
+        let simClientMode = 'new';
+        let simDuration = 1;
+        let activeDeviceFilter = 'all';
         let verifiedClient = null;
         let simSelections = {};
         let newClientName = '';
         let toastTimer = null;
+
+        // =========================================================
+        // SPLASH ORBITAL + ATERRIZAJE SIN PARPADEO
+        // =========================================================
+        let splashActive = true;
+        let splashFinished = false;
+        let splashStartedAt = performance.now();
+        let splashOrbitRaf = null;
+        let splashOrbitAngle = 0;
+        const SPLASH_MIN_DURATION = 1800; // tiempo para leer la bienvenida y ver la órbita
+
+        function getSplashCenterRect() {
+            const size = window.innerWidth <= 480 ? 96 : 114;
+            return {
+                left: (window.innerWidth - size) / 2,
+                top: window.innerHeight * 0.42 - size / 2,
+                width: size,
+                height: size
+            };
+        }
+
+        function applyOrbRect(orb, rect, transitionStr) {
+            orb.style.transition = transitionStr || 'none';
+            orb.style.left = rect.left + 'px';
+            orb.style.top = rect.top + 'px';
+            orb.style.width = rect.width + 'px';
+            orb.style.height = rect.height + 'px';
+        }
+
+        function startSplashOrbit() {
+            const orb = document.getElementById('splashOrb');
+            if (orb) applyOrbRect(orb, getSplashCenterRect(), 'none');
+
+            const nodes = [
+                { el: document.getElementById('orbitPhone'), offset: 0 },
+                { el: document.getElementById('orbitLaptop'), offset: (Math.PI * 2) / 3 },
+                { el: document.getElementById('orbitTv'), offset: (Math.PI * 4) / 3 }
+            ];
+
+            const tilt = (-24 * Math.PI) / 180;
+            const cosT = Math.cos(tilt);
+            const sinT = Math.sin(tilt);
+            let lastTime = performance.now();
+
+            function tick(now) {
+                const dt = Math.min((now - lastTime) / 1000, 0.05);
+                lastTime = now;
+                splashOrbitAngle += dt * 1.95;
+
+                const isSmall = window.innerWidth <= 480;
+                const rx = isSmall ? 124 : 158;
+                const ry = isSmall ? 40 : 50;
+
+                nodes.forEach(({ el, offset }) => {
+                    if (!el) return;
+                    const theta = splashOrbitAngle + offset;
+                    const ex = rx * Math.cos(theta);
+                    const ey = ry * Math.sin(theta);
+
+                    const x = ex * cosT - ey * sinT;
+                    const y = ex * sinT + ey * cosT;
+
+                    const depth = Math.sin(theta);
+                    const normDepth = (depth + 1) / 2;
+                    const scale = 0.62 + normDepth * 0.52;
+                    const opacity = 0.42 + normDepth * 0.58;
+                    const blur = depth < 0 ? (-depth * 1.2).toFixed(2) : '0';
+
+                    el.style.zIndex = depth >= 0 ? '30' : '10';
+                    el.style.opacity = opacity.toFixed(3);
+                    el.style.filter = depth < 0 ? `blur(${blur}px) brightness(0.75)` : 'none';
+                    el.style.transform = `translate3d(${x.toFixed(1)}px, ${y.toFixed(1)}px, 0) scale(${scale.toFixed(3)})`;
+                });
+
+                if (splashActive) {
+                    splashOrbitRaf = requestAnimationFrame(tick);
+                }
+            }
+
+            splashOrbitRaf = requestAnimationFrame(tick);
+        }
+
+        function finishCatalogSplash() {
+            if (splashFinished) return;
+            splashFinished = true;
+
+            const loader = document.getElementById('splashLoader');
+            const orb = document.getElementById('splashOrb');
+            const shell = document.getElementById('pageShell');
+            const targetLogo = document.getElementById('headerBrandLogo');
+
+            const elapsed = performance.now() - splashStartedAt;
+            const waitMs = Math.max(0, SPLASH_MIN_DURATION - elapsed);
+
+            setTimeout(() => {
+                if (targetLogo) targetLogo.style.opacity = '0';
+
+                requestAnimationFrame(() => {
+                    const targetRect = targetLogo && targetLogo.getBoundingClientRect().width > 0
+                        ? targetLogo.getBoundingClientRect()
+                        : { left: 22, top: 20, width: 48, height: 48 };
+
+                    loader.classList.add('docking');
+                    applyOrbRect(orb, targetRect, 'all 0.68s cubic-bezier(0.22, 1, 0.36, 1)');
+                    shell.classList.remove('splash-hidden');
+
+                    setTimeout(() => {
+                        // Relevo sin parpadeo: encendemos el logo real debajo y disolvemos el volador
+                        if (targetLogo) targetLogo.style.opacity = '1';
+                        orb.style.transition = 'opacity 0.18s ease';
+                        orb.style.opacity = '0';
+
+                        setTimeout(() => {
+                            splashActive = false;
+                            if (splashOrbitRaf) {
+                                cancelAnimationFrame(splashOrbitRaf);
+                                splashOrbitRaf = null;
+                            }
+                            document.body.classList.remove('splash-locked');
+                            loader.classList.add('hidden');
+                            loader.setAttribute('aria-hidden', 'true');
+
+                            // Lanzar guía interactiva si es la primera visita del cliente
+                            if (localStorage.getItem(TOUR_STORAGE_KEY) !== '1' && catalogData.platforms.length > 0) {
+                                setTimeout(() => startCatalogTour(false), 260);
+                            }
+                        }, 200);
+                    }, 680);
+                });
+            }, waitMs);
+        }
+
+        // =========================================================
+        // TOUR INTERACTIVO PASO A PASO (SPOTLIGHT + DIFUMINADO)
+        // =========================================================
+        let tourActive = false;
+        let tourSteps = [];
+        let tourIndex = 0;
+        let tourTrackRaf = null;
+
+        function buildTourSteps() {
+            const steps = [];
+            const isMobile = window.innerWidth <= 980;
+            const hasPromos = document.getElementById('promosShowcase') && document.getElementById('promosShowcase').children.length > 0;
+
+            if (hasPromos) {
+                steps.push({
+                    selector: '#promosShowcase',
+                    title: '🏷️ Promos Vigentes del Mes',
+                    text: 'Acá ves los descuentos activos y combos especiales. Si aparece un combo con botón verde, tocalo y se carga solo en tu carrito.'
+                });
+            }
+
+            steps.push({
+                selector: '#tourStepClientMode',
+                title: '👤 ¿Sos nuevo o ya tenés perfil?',
+                text: 'Si ya sos cliente, tocá "Ya soy cliente" e ingresá tu PIN de 4 dígitos. Te saludamos por tu nombre y te mostramos qué promos tenés disponibles.'
+            });
+
+            steps.push({
+                selector: '#tourStepDuration',
+                title: '📅 Elegí Por Mes o x 3 Meses',
+                text: 'Alterná entre pago mensual o trimestral (con descuento). Todos los precios del catálogo se actualizan en el acto.'
+            });
+
+            steps.push({
+                selector: '.platform-tile',
+                title: '🎬 Armá tu combo a medida',
+                text: 'Tocá cualquier plataforma para sumarla y elegí cuántos perfiles querés. Si querés ver calidad 4K o detalles de acceso, tocá el botón ⓘ.'
+            });
+
+            if (isMobile) {
+                steps.push({
+                    selector: null,
+                    title: '📲 Revisá tu ahorro y pedí por WhatsApp',
+                    text: 'A medida que sumes plataformas, va a aparecer una barra verde abajo con tu total y ahorro. Tocala para revisar el resumen y mandarme tu pedido directo por WhatsApp.'
+                });
+            } else {
+                steps.push({
+                    selector: '#cartSidebar',
+                    title: '📲 Tu resumen en vivo y pedido directo',
+                    text: 'Acá se calcula el total automáticamente aplicando el mayor descuento que te corresponda. Al terminar, tocá "Enviar pedido por WhatsApp" y me llega tu pedido armado.'
+                });
+            }
+
+            return steps;
+        }
+
+        function startCatalogTour(manualReplay) {
+            if (splashActive) return;
+            closeInfoModal();
+            closeMobileCart();
+
+            // Asegurarse de que la grilla muestre todas las plataformas para que haya tarjeta para enfocar
+            if (activeDeviceFilter !== 'all') {
+                setDeviceFilter('all');
+            }
+
+            tourSteps = buildTourSteps();
+            if (tourSteps.length === 0) return;
+
+            tourIndex = 0;
+            tourActive = true;
+
+            const layer = document.getElementById('tourLayer');
+            layer.classList.add('active', 'tour-stepping');
+            layer.setAttribute('aria-hidden', 'false');
+
+            renderTourStep(true);
+
+            if (manualReplay) {
+                showToast('✨ Guía interactiva iniciada');
+            }
+        }
+
+        function renderTourStep(withStepTransition) {
+            const step = tourSteps[tourIndex];
+            if (!step) {
+                endCatalogTour();
+                return;
+            }
+
+            const layer = document.getElementById('tourLayer');
+            const badge = document.getElementById('tourStepBadge');
+            const dots = document.getElementById('tourProgressDots');
+            const title = document.getElementById('tourCardTitle');
+            const text = document.getElementById('tourCardText');
+            const nextBtn = document.getElementById('tourNextBtn');
+
+            badge.textContent = `Paso ${tourIndex + 1} de ${tourSteps.length}`;
+            title.textContent = step.title;
+            text.textContent = step.text;
+            nextBtn.textContent = tourIndex === tourSteps.length - 1 ? '¡Listo, empezar!' : 'Continuar →';
+
+            dots.innerHTML = tourSteps.map((_, i) =>
+                `<span class="tour-dot ${i === tourIndex ? 'active' : ''}"></span>`
+            ).join('');
+
+            if (withStepTransition) {
+                layer.classList.add('tour-stepping');
+            }
+
+            const targetEl = step.selector ? document.querySelector(step.selector) : null;
+            if (targetEl) {
+                targetEl.scrollIntoView({ behavior: 'smooth', block: 'center' });
+            }
+
+            // Seguir suavemente el movimiento mientras hace scroll al objetivo
+            const startTrack = performance.now();
+            if (tourTrackRaf) cancelAnimationFrame(tourTrackRaf);
+            function trackScroll(now) {
+                positionTourSpotlight();
+                if (tourActive && now - startTrack < 520) {
+                    tourTrackRaf = requestAnimationFrame(trackScroll);
+                } else {
+                    layer.classList.remove('tour-stepping');
+                }
+            }
+            tourTrackRaf = requestAnimationFrame(trackScroll);
+        }
+
+        function positionTourSpotlight() {
+            if (!tourActive) return;
+            const step = tourSteps[tourIndex];
+            if (!step) return;
+
+            const topEl = document.getElementById('tourCurtainTop');
+            const bottomEl = document.getElementById('tourCurtainBottom');
+            const leftEl = document.getElementById('tourCurtainLeft');
+            const rightEl = document.getElementById('tourCurtainRight');
+            const ringEl = document.getElementById('tourRing');
+            const cardEl = document.getElementById('tourCard');
+
+            const vw = window.innerWidth;
+            const vh = window.innerHeight;
+            const targetEl = step.selector ? document.querySelector(step.selector) : null;
+
+            if (!targetEl) {
+                // Paso centrado sin foco específico (ej. explicación de barra móvil)
+                topEl.style.cssText = `top:0; left:0; width:${vw}px; height:${vh}px;`;
+                bottomEl.style.cssText = 'top:0; left:0; width:0; height:0;';
+                leftEl.style.cssText = 'top:0; left:0; width:0; height:0;';
+                rightEl.style.cssText = 'top:0; left:0; width:0; height:0;';
+                ringEl.style.display = 'none';
+
+                const cardRect = cardEl.getBoundingClientRect();
+                const left = Math.max(14, (vw - cardRect.width) / 2);
+                const top = Math.max(16, (vh - cardRect.height) / 2);
+                cardEl.style.left = left + 'px';
+                cardEl.style.top = top + 'px';
+                return;
+            }
+
+            const pad = 8;
+            const r = targetEl.getBoundingClientRect();
+            const left = Math.max(4, r.left - pad);
+            const top = Math.max(4, r.top - pad);
+            const right = Math.min(vw - 4, r.right + pad);
+            const bottom = Math.min(vh - 4, r.bottom + pad);
+            const width = Math.max(0, right - left);
+            const height = Math.max(0, bottom - top);
+
+            // 4 cortinas difuminadas alrededor del foco
+            topEl.style.top = '0px';
+            topEl.style.left = '0px';
+            topEl.style.width = vw + 'px';
+            topEl.style.height = Math.max(0, top) + 'px';
+
+            bottomEl.style.top = bottom + 'px';
+            bottomEl.style.left = '0px';
+            bottomEl.style.width = vw + 'px';
+            bottomEl.style.height = Math.max(0, vh - bottom) + 'px';
+
+            leftEl.style.top = top + 'px';
+            leftEl.style.left = '0px';
+            leftEl.style.width = Math.max(0, left) + 'px';
+            leftEl.style.height = height + 'px';
+
+            rightEl.style.top = top + 'px';
+            rightEl.style.left = right + 'px';
+            rightEl.style.width = Math.max(0, vw - right) + 'px';
+            rightEl.style.height = height + 'px';
+
+            // Marco neón brillante sobre el foco
+            ringEl.style.display = 'block';
+            ringEl.style.left = left + 'px';
+            ringEl.style.top = top + 'px';
+            ringEl.style.width = width + 'px';
+            ringEl.style.height = height + 'px';
+
+            // Posicionamiento inteligente de la tarjeta de instrucciones
+            const cardW = cardEl.offsetWidth || 340;
+            const cardH = cardEl.offsetHeight || 200;
+            const gap = 14;
+
+            let cardTop;
+            let cardLeft;
+
+            const spaceBelow = vh - bottom;
+            const spaceAbove = top;
+            const spaceLeft = left;
+            const spaceRight = vw - right;
+
+            if (spaceBelow >= cardH + gap + 10) {
+                cardTop = bottom + gap;
+                cardLeft = left + width / 2 - cardW / 2;
+            } else if (spaceAbove >= cardH + gap + 10) {
+                cardTop = top - cardH - gap;
+                cardLeft = left + width / 2 - cardW / 2;
+            } else if (spaceLeft >= cardW + gap + 14) {
+                cardLeft = left - cardW - gap;
+                cardTop = top + height / 2 - cardH / 2;
+            } else if (spaceRight >= cardW + gap + 14) {
+                cardLeft = right + gap;
+                cardTop = top + height / 2 - cardH / 2;
+            } else {
+                cardLeft = (vw - cardW) / 2;
+                cardTop = Math.max(14, vh - cardH - 18);
+            }
+
+            // Mantener siempre dentro de la pantalla
+            cardLeft = Math.max(14, Math.min(vw - cardW - 14, cardLeft));
+            cardTop = Math.max(14, Math.min(vh - cardH - 14, cardTop));
+
+            cardEl.style.left = cardLeft + 'px';
+            cardEl.style.top = cardTop + 'px';
+        }
+
+        function nextTourStep() {
+            if (tourIndex < tourSteps.length - 1) {
+                tourIndex++;
+                renderTourStep(true);
+            } else {
+                endCatalogTour();
+            }
+        }
+
+        function endCatalogTour() {
+            tourActive = false;
+            if (tourTrackRaf) {
+                cancelAnimationFrame(tourTrackRaf);
+                tourTrackRaf = null;
+            }
+            localStorage.setItem(TOUR_STORAGE_KEY, '1');
+            const layer = document.getElementById('tourLayer');
+            layer.classList.remove('active', 'tour-stepping');
+            layer.setAttribute('aria-hidden', 'true');
+        }
+
+        window.addEventListener('scroll', () => {
+            if (tourActive) positionTourSpotlight();
+        }, { passive: true });
+
+        window.addEventListener('resize', () => {
+            if (splashActive && !splashFinished) {
+                const orb = document.getElementById('splashOrb');
+                if (orb) applyOrbRect(orb, getSplashCenterRect(), 'none');
+            }
+            if (tourActive) positionTourSpotlight();
+        });
+
+        // =========================================================
+        // UTILIDADES GENERALES
+        // =========================================================
 
         function escapeHtml(str) {
             return String(str || '')
@@ -1692,7 +2666,7 @@
         }
 
         // =========================================================
-        // Motor de Precios y Promos (idéntico al Manager)
+        // MOTOR DE PRECIOS Y PROMOS (IDÉNTICO AL MANAGER)
         // =========================================================
 
         function getPromoRateSummary(promo) {
@@ -1964,7 +2938,7 @@
         }
 
         // =========================================================
-        // Renderizado de Promos, Grilla y Resumen
+        // RENDERIZADO DE PROMOS, GRILLA Y RESUMEN
         // =========================================================
 
         function renderIconInner(meta, platformName) {
@@ -2061,12 +3035,8 @@
 
         function itemMatchesDeviceFilter(item) {
             if (activeDeviceFilter === 'all') return true;
-            if (activeDeviceFilter === 'tv') {
-                return !isMobileItem(item);
-            }
-            if (activeDeviceFilter === 'mobile') {
-                return !isSmartItem(item);
-            }
+            if (activeDeviceFilter === 'tv') return !isMobileItem(item);
+            if (activeDeviceFilter === 'mobile') return !isSmartItem(item);
             if (activeDeviceFilter === 'promo') {
                 const { isNewClient, client } = getActiveSimClientContext();
                 const testItem = { ...item, durationMonths: simDuration };
@@ -2264,7 +3234,7 @@
         }
 
         // =========================================================
-        // Interacciones (Modo cliente, PIN, Filtros, Modal, Drawer)
+        // INTERACCIONES (MODO CLIENTE, PIN, FILTROS, MODAL, DRAWER)
         // =========================================================
 
         function setClientMode(mode) {
@@ -2612,10 +3582,17 @@
 
         // Listener en tiempo real desde Firestore
         function initCatalogListener() {
+            // Seguro anti-bloqueo por si la red tarda demasiado
+            const fallbackTimer = setTimeout(() => {
+                if (!splashFinished) finishCatalogSplash();
+            }, 6500);
+
             db.collection('publicCatalog').doc('current').onSnapshot((doc) => {
+                clearTimeout(fallbackTimer);
                 if (!doc.exists) {
                     document.getElementById('platformsGrid').innerHTML =
                         '<div class="loading-box">⏳ Catálogo aún no publicado. Abrí el Manager para sincronizarlo.</div>';
+                    finishCatalogSplash();
                     return;
                 }
                 const data = doc.data() || {};
@@ -2626,10 +3603,13 @@
                 };
                 renderPromosShowcase();
                 renderAll();
+                finishCatalogSplash();
             }, (error) => {
+                clearTimeout(fallbackTimer);
                 console.error('Error leyendo catálogo público:', error);
                 document.getElementById('platformsGrid').innerHTML =
                     '<div class="loading-box">⚠️ No se pudo conectar con el catálogo. Verificá tu conexión o recargá la página.</div>';
+                finishCatalogSplash();
             });
         }
 
@@ -2649,6 +3629,7 @@
 
         document.addEventListener('keydown', (e) => {
             if (e.key === 'Escape') {
+                if (tourActive) endCatalogTour();
                 closeInfoModal();
                 closeMobileCart();
             }
@@ -2663,6 +3644,7 @@
 
         setAutomaticMonth();
         generateStars();
+        startSplashOrbit();
         initCatalogListener();
     </script>
 </body>
