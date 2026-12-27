@@ -1397,10 +1397,29 @@
             return Number(promo.flatPercent || 0);
         }
 
+        function formatPromoTargetLabel(targetKey) {
+            if (!targetKey) return '';
+            if (targetKey.includes('::')) {
+                const [p, st] = targetKey.split('::');
+                return `${p} ${formatDeviceDetail(st)}`;
+            }
+            return targetKey;
+        }
+
+        function itemMatchesPromoTarget(item, targetKey) {
+            if (!item || !targetKey) return false;
+            if (targetKey.includes('::')) {
+                const [p, st] = targetKey.split('::');
+                return item.platform === p && (item.deviceType || '') === st;
+            }
+            return item.platform === targetKey;
+        }
+
         function isItemEligibleForPromo(item, promo, client, isNewClient) {
             if (!promo) return false;
             if (Array.isArray(promo.platforms) && promo.platforms.length > 0) {
-                if (!promo.platforms.includes(item.platform)) return false;
+                const matchesTarget = promo.platforms.some((targetKey) => itemMatchesPromoTarget(item, targetKey));
+                if (!matchesTarget) return false;
             }
             const requiresFirstMonth = promo.scope !== 'all_any';
             if (requiresFirstMonth && item.durationMonths !== 1) return false;
@@ -1464,8 +1483,20 @@
             const promos = catalogData.promos || [];
 
             const promoCandidatesByItem = items.map(() => []);
+            const missingComboHints = [];
 
             promos.forEach((promo) => {
+                const matchMode = promo.platformMatchMode || 'any';
+                const targets = Array.isArray(promo.platforms) ? promo.platforms : [];
+                const isCombo = matchMode === 'all_required' || matchMode === 'exact_only';
+
+                if (isCombo && targets.length === 0) return;
+
+                if (matchMode === 'exact_only') {
+                    const hasOutside = items.some((item) => !targets.some((t) => itemMatchesPromoTarget(item, t)));
+                    if (hasOutside) return;
+                }
+
                 const eligibleIndices = [];
                 const eligiblePlatformSet = new Set();
 
@@ -1475,6 +1506,24 @@
                         eligiblePlatformSet.add(item.platform);
                     }
                 });
+
+                if (eligibleIndices.length === 0) return;
+
+                if (isCombo) {
+                    const missingTargets = targets.filter((targetKey) =>
+                        !eligibleIndices.some((idx) => itemMatchesPromoTarget(items[idx], targetKey))
+                    );
+                    if (missingTargets.length > 0) {
+                        if (missingTargets.length <= 2) {
+                            missingComboHints.push({
+                                promoName: promo.name,
+                                percent: getPromoPercentForCount(promo, targets.length),
+                                missingLabels: missingTargets.map(formatPromoTargetLabel)
+                            });
+                        }
+                        return;
+                    }
+                }
 
                 const eligibleDistinct = eligiblePlatformSet.size;
                 if (eligibleDistinct === 0) return;
@@ -1489,6 +1538,8 @@
                         promoName: promo.name,
                         percent: pct,
                         rate: pct / 100,
+                        isCombo,
+                        isSpecific: targets.length > 0,
                         label: `${promo.name} (-${pct}%)`,
                         shortLabel: `${promo.name} (-${pct}%)`
                     });
@@ -1528,8 +1579,14 @@
 
                 let best = null;
                 candidates.forEach((c) => {
-                    if (!best || c.rate > best.rate || (c.rate === best.rate && c.source === 'custom_promo' && best.source !== 'custom_promo')) {
-                        best = c;
+                    if (!best) { best = c; return; }
+                    if (c.rate > best.rate) { best = c; return; }
+                    if (c.rate === best.rate) {
+                        if (c.source === 'custom_promo' && best.source !== 'custom_promo') { best = c; return; }
+                        if (c.source === 'custom_promo' && best.source === 'custom_promo') {
+                            if (c.isCombo && !best.isCombo) { best = c; return; }
+                            if (c.isSpecific && !best.isSpecific && !best.isCombo) { best = c; return; }
+                        }
                     }
                 });
 
@@ -1567,6 +1624,7 @@
                 totalDiscount,
                 grandTotal: subtotal - totalDiscount,
                 distinctPlatforms1m,
+                missingComboHints,
                 discountBreakdown: [...breakdownMap.values()].map((e) => ({
                     ...e,
                     platforms: [...e.platforms]
@@ -1574,9 +1632,26 @@
             };
         }
 
-        // =========================================================
-        // Render del Catálogo y Promos Vigentes
-        // =========================================================
+        function applyComboPromoToSimulator(promoId) {
+            const promo = (catalogData.promos || []).find((p) => p.id === promoId);
+            if (!promo || !Array.isArray(promo.platforms) || promo.platforms.length === 0) return;
+
+            const sorted = getSortedPlatforms();
+            simSelections = {};
+            promo.platforms.forEach((targetKey) => {
+                const match = sorted.find((item) => itemMatchesPromoTarget(item, targetKey));
+                if (match) simSelections[match.id] = 1;
+            });
+
+            if (promo.scope !== 'all_any' && simDuration !== 1) {
+                setSimDuration(1);
+            } else {
+                renderSimulator();
+            }
+
+            const simEl = document.getElementById('simulador');
+            if (simEl) simEl.scrollIntoView({ behavior: 'smooth', block: 'start' });
+        }
 
         function renderPromosShowcase() {
             const el = document.getElementById('promosShowcase');
@@ -1584,12 +1659,20 @@
 
             const cards = [];
             (catalogData.promos || []).forEach((p) => {
+                const matchMode = p.platformMatchMode || 'any';
+                const isCombo = (matchMode === 'all_required' || matchMode === 'exact_only') && Array.isArray(p.platforms) && p.platforms.length > 0;
+                const comboText = isCombo
+                    ? `Combo requerido: ${p.platforms.map(formatPromoTargetLabel).join(' + ')}`
+                    : (p.description || getPromoScopeText(p.scope));
+                const safeId = escapeHtml(p.id);
+
                 cards.push(`
                     <div class="promo-banner-pill">
-                        <span class="promo-banner-icon">🏷️</span>
-                        <div>
+                        <span class="promo-banner-icon">${isCombo ? '🎄' : '🏷️'}</span>
+                        <div style="flex:1;">
                             <div class="promo-banner-title">${escapeHtml(p.name)}: ${escapeHtml(getPromoRateSummary(p))}</div>
-                            <div class="promo-banner-sub">${escapeHtml(p.description || getPromoScopeText(p.scope))}</div>
+                            <div class="promo-banner-sub">${escapeHtml(comboText)}</div>
+                            ${isCombo ? `<button type="button" onclick="applyComboPromoToSimulator('${safeId}')" style="margin-top:7px; padding:5px 11px; border-radius:8px; border:1px solid rgba(0,255,136,0.55); background:rgba(0,255,136,0.16); color:#00ff88; font-family:inherit; font-size:0.74rem; font-weight:700; cursor:pointer;">⚡ Cargar este combo en el simulador</button>` : ''}
                         </div>
                     </div>
                 `);
@@ -1978,14 +2061,14 @@
                     } else if (hasFirstTimePlatformPromo && simDuration === 1) {
                         const eligible = (catalogData.promos || []).some((p) =>
                             p.scope === 'first_time_platform' &&
-                            (!p.platforms.length || p.platforms.includes(item.platform))
+                            (!p.platforms.length || p.platforms.some((t) => itemMatchesPromoTarget(item, t)))
                         );
                         if (eligible) tagHtml = '<span class="sim-tag sim-tag-new">🆕 Promo 1ra vez</span>';
                     }
                 } else if (simClientMode === 'new' && hasFirstTimePlatformPromo && simDuration === 1) {
                     const eligible = (catalogData.promos || []).some((p) =>
                         p.scope === 'first_time_platform' &&
-                        (!p.platforms.length || p.platforms.includes(item.platform))
+                        (!p.platforms.length || p.platforms.some((t) => itemMatchesPromoTarget(item, t)))
                     );
                     if (eligible) tagHtml = '<span class="sim-tag sim-tag-new">🆕 Promo 1er mes</span>';
                 }
@@ -2067,9 +2150,15 @@
             `).join('');
 
             let nudgeHtml = '';
+            if (pricing.missingComboHints && pricing.missingComboHints.length > 0) {
+                const h = pricing.missingComboHints[0];
+                nudgeHtml = `<div class="sim-nudge">💡 ¡Sumá <strong>${escapeHtml(h.missingLabels.join(' + '))}</strong> y activás <strong>${escapeHtml(h.promoName)} (-${h.percent}%)</strong>!</div>`;
+            }
+
+            let nudgeHtml = '';
             const s = catalogData.discountSettings || {};
-            if (simDuration === 1 && s.volumeEnabled && pricing.distinctPlatforms1m === 2 && Number((s.volumeTiers || {})[3] || 0) > 0) {
-                nudgeHtml = `<div class="sim-nudge">💡 ¡Sumá 1 plataforma más y activás ${s.volumeTiers[3]}% OFF por cantidad (o más si aplica promo)!</div>`;
+            } else if (simDuration === 1 && s.volumeEnabled && pricing.distinctPlatforms1m === 2 && Number((s.volumeTiers || {})[3] || 0) > 0) {
+                nudgeHtml = `<div class="sim-nudge">💡 ¡Sumá 1 plataforma más y activás ${s.volumeTiers[3]}% OFF por cantidad (o más si aplica promo)!</div>`;    
             } else if (simDuration === 3 && (catalogData.promos || []).some((p) => p.scope !== 'all_any')) {
                 nudgeHtml = `<div class="sim-nudge">ℹ️ En modalidad x 3 Meses se aplica el descuento trimestral. Las promos de 1er mes aplican en Por Mes.</div>`;
             }
